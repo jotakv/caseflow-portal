@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from '../components/Icon'
+import Reference from '../components/Reference'
 import StatusBadge from '../components/StatusBadge'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { formatDate } from '../lib/format'
@@ -84,10 +85,7 @@ export default function MyRequests() {
                     <tr key={r.id}>
                       <td data-label="Referencia">
                         {r.reference ? (
-                          /* bidi-fixed: la referencia es un identificador de máquina; verify=ltr,rtl */
-                          <span className="ref" dir="ltr">
-                            {r.reference}
-                          </span>
+<Reference value={r.reference} />
                         ) : (
                           <span className="muted">Sin asignar</span>
                         )}

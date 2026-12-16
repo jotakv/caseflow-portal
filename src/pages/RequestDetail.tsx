@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Icon from '../components/Icon'
+import Reference from '../components/Reference'
 import StatusBadge from '../components/StatusBadge'
 import StatusTrack from '../components/StatusTrack'
 import { getPublicStatus } from '../constants/requestStatus'
@@ -91,10 +92,7 @@ function Detail({ request }: { request: RequestView }) {
           {request.reference ? (
             <>
               Referencia{' '}
-              {/* bidi-fixed: la referencia es un identificador de máquina; verify=ltr,rtl */}
-              <span className="ref" dir="ltr">
-                {request.reference}
-              </span>
+<Reference value={request.reference} />
             </>
           ) : (
             'Borrador sin referencia'
@@ -130,10 +128,7 @@ function Detail({ request }: { request: RequestView }) {
               <dt>Referencia</dt>
               <dd>
                 {request.reference ? (
-                  /* bidi-fixed: la referencia es un identificador de máquina; verify=ltr,rtl */
-                  <span className="ref" dir="ltr">
-                    {request.reference}
-                  </span>
+<Reference value={request.reference} />
                 ) : (
                   'Se asignará al enviarla'
                 )}

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from '../components/Icon'
+import Reference from '../components/Reference'
 import StatusBadge from '../components/StatusBadge'
 import StatusTrack from '../components/StatusTrack'
 import { PUBLIC_STATUS_LEGEND, RequestStatus } from '../constants/requestStatus'
@@ -65,7 +66,7 @@ export default function Home() {
             <div className="sample-stack">
             <div className="sample-card card" aria-hidden="true">
               <div className="sample-card__top">
-                <span className="ref">CF-000118</span>
+                <Reference value="CF-000118" />
                 <StatusBadge code={RequestStatus.MoreInformationRequired} />
               </div>
               <p className="sample-card__title">Ampliación de horario de la librería</p>
