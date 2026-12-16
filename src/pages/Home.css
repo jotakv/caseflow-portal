@@ -39,7 +39,8 @@
 }
 
 .hero__visual { margin: 0; position: relative; }
-.hero__visual::before {
+.sample-stack { position: relative; }
+.sample-stack::before {
   /* papel desplazado detrás de la ficha */
   content: '';
   position: absolute;

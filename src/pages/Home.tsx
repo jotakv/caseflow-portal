@@ -62,6 +62,7 @@ export default function Home() {
           </div>
 
           <figure className="hero__visual">
+            <div className="sample-stack">
             <div className="sample-card card" aria-hidden="true">
               <div className="sample-card__top">
                 <span className="ref">CF-000118</span>
@@ -80,6 +81,7 @@ export default function Home() {
                   <dd>{formatDate('2026-12-12T08:30:00Z')}</dd>
                 </div>
               </dl>
+            </div>
             </div>
             <figcaption>
               Así verás el seguimiento de cada solicitud: referencia, estado explicado con palabras y fechas clave.
