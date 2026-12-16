@@ -1,6 +1,6 @@
 /**
  * Único lugar del portal con los valores numéricos del choice al_requeststatus
- * y su traducción a texto público (Spec v2, Sec. 6.1 y 14.1).
+ * y su correspondencia con el texto público (Spec v2, Sec. 6.1 y 14.1).
  *
  * Solo Draft = 120910000 está confirmado (docs/sdd/epic-03/README.md, Sec. 2.1).
  * El resto son marcadores con nombre: verificar en Dataverse antes de la iteración 3.
@@ -35,37 +35,39 @@ export type StatusStage = 'draft' | 'submitted' | 'processing' | 'resolved'
 export type StatusIcon = 'draft' | 'sent' | 'review' | 'process' | 'action' | 'approved' | 'rejected' | 'closed' | 'unknown'
 
 export interface PublicStatus {
-  label: string
+  /** Clave de traducción del texto público (src/i18n/locales/*.json). */
+  labelKey: string
+  /** Clave de la frase breve que explica qué significa para la persona solicitante. */
+  hintKey: string
   icon: StatusIcon
-  /** Frase breve que explica qué significa para la persona solicitante. */
-  hint: string
   tone: StatusTone
   stage: StatusStage
 }
 
-const IN_PROCESS: PublicStatus = {
-  label: 'En tramitación',
-  icon: 'process',
-  hint: 'El equipo está trabajando en tu solicitud.',
-  tone: 'info',
-  stage: 'processing',
-}
+const status = (id: string, icon: StatusIcon, tone: StatusTone, stage: StatusStage): PublicStatus => ({
+  labelKey: `status.${id}.label`,
+  hintKey: `status.${id}.hint`,
+  icon,
+  tone,
+  stage,
+})
 
-/** Mapa único estado interno -> texto público. */
+const IN_PROCESS = status('inProcess', 'process', 'info', 'processing')
+
+/**
+ * Mapa único estado interno -> texto público. Los textos viven en los recursos
+ * de idioma: Draft="Borrador", Submitted="Enviada", In Review="En revisión",
+ * More Information Required="Pendiente de tu información", Approved="Aprobada",
+ * Rejected="Rechazada", Closed="Cerrada"; el resto, "En tramitación".
+ */
 export const PUBLIC_STATUS: Record<RequestStatusKey, PublicStatus> = {
-  Draft: { label: 'Borrador', icon: 'draft', hint: 'Todavía no la has enviado.', tone: 'neutral', stage: 'draft' },
-  Submitted: { label: 'Enviada', icon: 'sent', hint: 'La hemos recibido y está pendiente de revisión.', tone: 'info', stage: 'submitted' },
-  InReview: { label: 'En revisión', icon: 'review', hint: 'Se está revisando tu solicitud.', tone: 'info', stage: 'processing' },
-  MoreInformationRequired: {
-    label: 'Pendiente de tu información',
-    icon: 'action',
-    hint: 'Necesitamos que aportes información adicional.',
-    tone: 'warning',
-    stage: 'processing',
-  },
-  Approved: { label: 'Aprobada', icon: 'approved', hint: 'Tu solicitud ha sido aprobada.', tone: 'success', stage: 'resolved' },
-  Rejected: { label: 'Rechazada', icon: 'rejected', hint: 'Tu solicitud no ha sido aprobada.', tone: 'danger', stage: 'resolved' },
-  Closed: { label: 'Cerrada', icon: 'closed', hint: 'El expediente está finalizado.', tone: 'neutral', stage: 'resolved' },
+  Draft: status('draft', 'draft', 'neutral', 'draft'),
+  Submitted: status('submitted', 'sent', 'info', 'submitted'),
+  InReview: status('inReview', 'review', 'info', 'processing'),
+  MoreInformationRequired: status('moreInfo', 'action', 'warning', 'processing'),
+  Approved: status('approved', 'approved', 'success', 'resolved'),
+  Rejected: status('rejected', 'rejected', 'danger', 'resolved'),
+  Closed: status('closed', 'closed', 'neutral', 'resolved'),
   // Estados técnicos internos: se agrupan para no exponer el proceso interno.
   AssignedToOfficer: IN_PROCESS,
   AssignedToTechnician: IN_PROCESS,
@@ -75,13 +77,7 @@ export const PUBLIC_STATUS: Record<RequestStatusKey, PublicStatus> = {
   PendingFinalDecision: IN_PROCESS,
 }
 
-const UNKNOWN_STATUS: PublicStatus = {
-  label: 'Estado no disponible',
-  icon: 'unknown',
-  hint: 'No podemos mostrar el estado en este momento.',
-  tone: 'neutral',
-  stage: 'processing',
-}
+const UNKNOWN_STATUS = status('unknown', 'unknown', 'neutral', 'processing')
 
 const KEY_BY_CODE = new Map<number, RequestStatusKey>(
   (Object.keys(RequestStatus) as RequestStatusKey[]).map((key) => [RequestStatus[key], key]),

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "framework": "react",
+  "mode": "runtime",
+  "packageName": "react-i18next",
+  "packageVersion": "18.0.3",
+  "packageVerification": {
+    "status": "verified",
+    "source": "known-capability",
+    "license": "MIT",
+    "licenseReview": {
+      "status": "automatically-accepted"
+    },
+    "artifact": {
+      "version": "18.0.3",
+      "registry": "https://registry.npmjs.org/",
+      "tarballUrl": "https://registry.npmjs.org/react-i18next/-/react-i18next-18.0.3.tgz",
+      "integrity": "sha512-S84rtVuaKuiRtoCOspbGEaDlFjka+KvK/A5YCOr4LQ41XF3iJOrJ5rqQTD/jJHFVUf6X1i4ZMN5PGGgpz8NN6g=="
+    }
+  },
+  "locales": [
+    "es-ES",
+    "en-GB"
+  ],
+  "defaultLocale": "es-ES",
+  "translationMethod": "agent",
+  "resourcePaths": {
+    "es-ES": "src/i18n/locales/es-ES.json",
+    "en-GB": "src/i18n/locales/en-GB.json"
+  },
+  "generatedFiles": [
+    "src/components/LanguageSelector.tsx",
+    "src/i18n/localeCoordinator.ts",
+    "src/i18n/localeAvailability.ts"
+  ],
+  "managedFiles": [
+    "src/i18n/index.ts",
+    "src/main.tsx"
+  ],
+  "unavailableLocales": [
+    "en-GB"
+  ],
+  "bidirectionalReadiness": {
+    "status": "pending-remediation",
+    "localeReadiness": {
+      "es-ES": {
+        "status": "ready"
+      },
+      "en-GB": {
+        "status": "pending-remediation"
+      }
+    },
+    "findings": [],
+    "renderedFindings": []
+  },
+  "adoptedExistingConfiguration": false,
+  "lastOperation": "create",
+  "updatedAt": "2026-12-16T18:41:03.303Z"
+}

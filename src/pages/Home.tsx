@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import Icon from '../components/Icon'
 import Reference from '../components/Reference'
@@ -9,99 +10,76 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { formatDate } from '../lib/format'
 import './Home.css'
 
-const STEPS = [
-  {
-    title: 'Prepara tu solicitud',
-    text: 'Elige el tipo de trámite, escribe el asunto y describe lo que necesitas. Puedes guardarla como borrador y completarla después.',
-  },
-  {
-    title: 'Envíala cuando esté lista',
-    text: 'Al enviarla recibirás una referencia para identificarla en cualquier momento.',
-  },
-  {
-    title: 'Sigue su estado',
-    text: 'Consulta en «Mis solicitudes» en qué punto está y si necesitamos algo más de ti.',
-  },
-]
+const STEP_KEYS = ['prepare', 'submit', 'follow'] as const
 
 export default function Home() {
+  const { t, i18n } = useTranslation()
   useDocumentTitle()
-  const [loginMessage, setLoginMessage] = useState('')
+  const [showLoginMessage, setShowLoginMessage] = useState(false)
 
   return (
     <>
       <section className="hero" aria-labelledby="hero-title">
         <div className="container hero__inner">
           <div className="hero__copy">
-            <p className="eyebrow">Portal ciudadano</p>
+            <p className="eyebrow">{t('home.eyebrow')}</p>
             <h1 id="hero-title" className="hero__title">
-              Tus solicitudes, en un solo lugar
+              {t('home.title')}
             </h1>
-            <p className="lead">
-              Presenta tu solicitud a la administración y consulta en qué punto está, cuando quieras y sin desplazarte.
-            </p>
+            <p className="lead">{t('home.lead')}</p>
             <div className="hero__actions">
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={() =>
-                  setLoginMessage(
-                    'El inicio de sesión estará disponible en una próxima versión. Mientras tanto puedes recorrer el portal con datos de demostración.',
-                  )
-                }
-              >
+              <button type="button" className="btn btn-primary" onClick={() => setShowLoginMessage(true)}>
                 <Icon name="login" />
-                Iniciar sesión
+                {t('home.login')}
               </button>
               <Link to="/requests/new" className="btn btn-secondary">
-                Preparar una solicitud
+                {t('home.prepare')}
               </Link>
             </div>
             <p className="hero__login-message" role="status">
-              {loginMessage}
+              {showLoginMessage ? t('home.loginMessage') : ''}
             </p>
           </div>
 
           <figure className="hero__visual">
             <div className="sample-stack">
-            <div className="sample-card card" aria-hidden="true">
-              <div className="sample-card__top">
-                <Reference value="CF-000118" />
-                <StatusBadge code={RequestStatus.MoreInformationRequired} />
+              {/* SAMPLE CONTENT: ficha de ejemplo; asunto y tipo son datos ilustrativos, no textos de interfaz. */}
+              <div className="sample-card card" aria-hidden="true">
+                <div className="sample-card__top">
+                  <Reference value="CF-000118" />
+                  <StatusBadge code={RequestStatus.MoreInformationRequired} />
+                </div>
+                <p className="sample-card__title">Ampliación de horario de la librería</p>
+                <p className="sample-card__type">Licencia de actividad</p>
+                <StatusTrack code={RequestStatus.MoreInformationRequired} label={t('track.sampleLabel')} />
+                <dl className="sample-card__dates">
+                  <div>
+                    <dt>{t('home.sampleSubmitted')}</dt>
+                    <dd>{formatDate('2026-11-28T11:05:00Z', i18n.language)}</dd>
+                  </div>
+                  <div>
+                    <dt>{t('home.sampleUpdated')}</dt>
+                    <dd>{formatDate('2026-12-12T08:30:00Z', i18n.language)}</dd>
+                  </div>
+                </dl>
               </div>
-              <p className="sample-card__title">Ampliación de horario de la librería</p>
-              <p className="sample-card__type">Licencia de actividad</p>
-              <StatusTrack code={RequestStatus.MoreInformationRequired} label="Recorrido de ejemplo" />
-              <dl className="sample-card__dates">
-                <div>
-                  <dt>Enviada</dt>
-                  <dd>{formatDate('2026-11-28T11:05:00Z')}</dd>
-                </div>
-                <div>
-                  <dt>Última actualización</dt>
-                  <dd>{formatDate('2026-12-12T08:30:00Z')}</dd>
-                </div>
-              </dl>
             </div>
-            </div>
-            <figcaption>
-              Así verás el seguimiento de cada solicitud: referencia, estado explicado con palabras y fechas clave.
-            </figcaption>
+            <figcaption>{t('home.sampleCaption')}</figcaption>
           </figure>
         </div>
       </section>
 
       <section className="band" aria-labelledby="how-title">
         <div className="container">
-          <h2 id="how-title">Cómo funciona</h2>
+          <h2 id="how-title">{t('home.howTitle')}</h2>
           <ol className="steps">
-            {STEPS.map((step, i) => (
-              <li key={step.title} className="steps__item">
+            {STEP_KEYS.map((key, i) => (
+              <li key={key} className="steps__item">
                 <span className="steps__number" aria-hidden="true">
                   {i + 1}
                 </span>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
+                <h3>{t(`home.steps.${key}.title`)}</h3>
+                <p>{t(`home.steps.${key}.text`)}</p>
               </li>
             ))}
           </ol>
@@ -110,19 +88,14 @@ export default function Home() {
 
       <section className="container legend-section" aria-labelledby="legend-title">
         <div className="legend-section__intro">
-          <h2 id="legend-title">Qué significa cada estado</h2>
-          <p className="muted">
-            Usamos un lenguaje claro para que sepas siempre qué está pasando y si te toca hacer algo.
-          </p>
+          <h2 id="legend-title">{t('home.legendTitle')}</h2>
+          <p className="muted">{t('home.legendText')}</p>
         </div>
         <ul className="legend">
           {PUBLIC_STATUS_LEGEND.map((status) => (
-            <li key={status.label} className="legend__item">
-              <span className={`status-badge status-badge--${status.tone}`}>
-                <Icon name={status.icon} size={16} />
-                {status.label}
-              </span>
-              <span>{status.hint}</span>
+            <li key={status.labelKey} className="legend__item">
+              <StatusBadge status={status} />
+              <span>{t(status.hintKey)}</span>
             </li>
           ))}
         </ul>
@@ -131,10 +104,7 @@ export default function Home() {
       <div className="container">
         <div className="notice notice--neutral">
           <Icon name="info" />
-          <p>
-            Esta es una versión de demostración. Las solicitudes que ves son ficticias y lo que guardes se pierde al
-            recargar la página.
-          </p>
+          <p>{t('home.demoNotice')}</p>
         </div>
       </div>
     </>

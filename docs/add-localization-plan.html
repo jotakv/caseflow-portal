@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es-ES" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Plan de localización - CaseFlow</title>
+<style>
+:root{
+  --bg:#faf9f8;--surface:#fff;--surface2:#f3f2f1;--border:#e1dfdd;--text:#323130;
+  --text-dim:#605e5c;--text-bright:#201f1e;--accent:#0078d4;--accent-bg:#0078d40a;
+  --accent-border:#0078d425;--pass:#107c10;--pass-bg:#107c100a;--warn:#ca5010;
+  --warn-bg:#ca50100a;--purple:#8764b8;--purple-bg:#8764b80a;
+  --mono:'Cascadia Code','Consolas',monospace;
+  --sans:'Segoe UI','Segoe UI Web (West European)',-apple-system,system-ui,sans-serif;
+  --radius:8px;--shadow:0 1.6px 3.6px rgba(0,0,0,.132),0 .3px .9px rgba(0,0,0,.108);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:14px/1.6 var(--sans)}
+.topbar{position:sticky;inset-block-start:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 28px;background:var(--surface);box-shadow:var(--shadow)}
+.topbar-main{display:flex;align-items:center;gap:14px}.logo{width:36px;height:36px;object-fit:contain}
+.topbar-title{font-weight:700;color:var(--text-bright)}.topbar-sub{font-size:11px;color:var(--text-dim)}
+.pill{display:inline-flex;padding:3px 9px;border:1px solid var(--accent-border);border-radius:999px;background:var(--accent-bg);color:var(--accent);font-size:11px;font-weight:600}
+.layout{display:flex;min-height:calc(100vh - 65px)}.sidebar{flex:0 0 230px;padding:20px 0;background:var(--surface);border-inline-end:1px solid var(--border)}
+.nav-group{padding:14px 22px 6px;color:var(--text-dim);font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.nav-btn{display:flex;align-items:center;gap:10px;width:100%;padding:11px 22px;border:0;border-inline-start:2px solid transparent;background:transparent;color:var(--text-dim);font:500 13px var(--sans);text-align:start;cursor:pointer}
+.nav-btn:hover{background:var(--surface2);color:var(--text)}.nav-btn.active{border-inline-start-color:var(--accent);background:var(--accent-bg);color:var(--accent);font-weight:700}
+.content{flex:1;max-width:1080px;padding:32px 40px 72px}.section{display:none}.section.active{display:block}
+h2{color:var(--text-bright);font-size:21px;margin-block-end:5px}.section-desc{color:var(--text-dim);font-size:13px;margin-block-end:20px}
+h3{color:var(--text-bright);font-size:15px;margin-block:24px 12px}.summary{padding:20px 22px;border:1px solid var(--border);border-radius:12px;background:var(--surface);line-height:1.75}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{padding:16px 18px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow)}
+.field-label{color:var(--text-dim);font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}.field-value{margin-block-start:4px;color:var(--text-bright);font-weight:700}.field-desc{margin-block-start:4px;color:var(--text-dim);font-size:12px}
+.status{display:inline-flex;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:700;text-transform:uppercase}.status-new,.status-create,.status-added{background:var(--accent-bg);color:var(--accent)}.status-preserved,.status-preserve,.status-existing,.status-available,.status-verified{background:var(--pass-bg);color:var(--pass)}.status-changed,.status-update,.status-replace,.status-pending-remediation,.status-unverified{background:var(--warn-bg);color:var(--warn)}.status-skip,.status-source,.status-default{background:var(--purple-bg);color:var(--purple)}
+.config-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.mono{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;word-break:break-word}
+.locale-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.locale-card{padding:16px 18px;border:1px solid var(--border);border-block-start:3px solid var(--accent);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow)}
+.locale-name{font-weight:700;color:var(--text-bright)}.locale-code{margin-block:4px 10px;color:var(--accent);font:700 13px var(--mono);direction:ltr;unicode-bidi:isolate}.chip-row{display:flex;gap:5px;flex-wrap:wrap;margin-block-start:8px}
+.table-wrap{overflow:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}table{width:100%;border-collapse:collapse}th,td{padding:11px 14px;border-block-end:1px solid var(--border);text-align:start;vertical-align:top}th{background:var(--surface2);color:var(--text-dim);font-size:10px;text-transform:uppercase}tr:last-child td{border-block-end:0}
+.finding{padding:16px 18px;border:1px solid var(--border);border-inline-start:3px solid var(--warn);border-radius:var(--radius);background:var(--surface);margin-block-end:10px}.finding.review{border-inline-start-color:var(--purple)}.finding-title{display:flex;justify-content:space-between;gap:10px;font-weight:700}.finding-meta{margin-block-start:4px;color:var(--text-dim);font-size:11px}.finding-body{margin-block-start:8px;font-size:13px}.finding-remediation{margin-block-start:8px;padding:8px 10px;background:var(--surface2);border-radius:4px;font-size:12px}
+.scope-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}.scope-card{padding:16px 18px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow)}.scope-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}.scope-name{font-weight:700;color:var(--text-bright)}.scope-meta{margin-block-start:10px}.scope-chips{display:flex;gap:5px;flex-wrap:wrap;margin-block-start:5px}
+.list{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}.list-item{display:flex;gap:10px;padding:12px 16px;border-block-end:1px solid var(--border)}.list-item:last-child{border-block-end:0}.list-mark{color:var(--accent);font-weight:700}.empty{padding:14px 16px;color:var(--text-dim);font-style:italic}
+.warning{margin-block-start:12px;padding:12px 14px;border:1px solid #ca501025;border-radius:var(--radius);background:var(--warn-bg);color:var(--text)}
+a{color:var(--accent)}footer{position:fixed;inset-block-end:0;inset-inline:0;padding:9px;text-align:center;background:var(--surface);border-block-start:1px solid var(--border);color:var(--text-dim);font-size:11px}
+@media(max-width:800px){.layout{display:block}.sidebar{display:flex;flex-wrap:wrap;border-inline-end:0;border-block-end:1px solid var(--border);padding:8px}.nav-group{width:100%}.nav-btn{width:auto;border-inline-start:0;border-block-end:2px solid transparent}.nav-btn.active{border-inline-start:0;border-block-end-color:var(--accent)}.content{padding:20px 16px 72px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-main">
+    <img class="logo" src="./power-pages-icon.png" alt="Power Pages"/>
+    <div>
+      <div class="topbar-title">Plan de localización</div>
+      <div class="topbar-sub"><bdi dir="auto">CaseFlow</bdi> · <span>Español (España)</span> <bdi dir="ltr">(es-ES)</bdi></div>
+    </div>
+  </div>
+  <bdi class="pill" dir="ltr">React</bdi>
+</header>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="nav-group" data-label="navigation.group"></div>
+    <button class="nav-btn active" data-tab="overview"><span>◉</span><span data-label="navigation.overview"></span></button>
+    <button class="nav-btn" data-tab="languages"><span>文</span><span data-label="navigation.languages"></span></button>
+    <button class="nav-btn" data-tab="changes"><span>▦</span><span data-label="navigation.changes"></span></button>
+    <button class="nav-btn" data-tab="readiness"><span>↔</span><span data-label="navigation.readiness"></span></button>
+    <button class="nav-btn" data-tab="verification"><span>✓</span><span data-label="navigation.verification"></span></button>
+  </nav>
+  <main class="content">
+    <section class="section active" id="tab-overview">
+      <h2 data-label="overview.title"></h2>
+      <p class="section-desc" id="overviewDescription"></p>
+      <div class="summary" id="summary"></div>
+      <div class="grid" id="overviewGrid" style="margin-block-start:14px"></div>
+      <div class="grid">
+        <div><h3 data-label="overview.frameworkEvidence"></h3><div class="list" id="frameworkEvidence"></div></div>
+        <div><h3 data-label="overview.existingDetails"></h3><div class="list" id="existingDetails"></div></div>
+      </div>
+      <h3 data-label="overview.conflicts"></h3><div class="list" id="conflicts"></div>
+      <h3 data-label="overview.configuration"></h3>
+      <div class="grid" id="configurationGrid"></div>
+      <div id="rootRepair"></div>
+    </section>
+    <section class="section" id="tab-languages">
+      <h2 data-label="languages.title"></h2>
+      <p class="section-desc" data-label="languages.description"></p>
+      <div class="locale-grid" id="localesGrid"></div>
+    </section>
+    <section class="section" id="tab-changes">
+      <h2 data-label="changes.title"></h2>
+      <p class="section-desc" data-label="changes.description"></p>
+      <div class="table-wrap"><table><thead><tr>
+        <th data-label="changes.path"></th><th data-label="changes.action"></th><th data-label="changes.reason"></th>
+      </tr></thead><tbody id="filesBody"></tbody></table></div>
+    </section>
+    <section class="section" id="tab-readiness">
+      <h2 data-label="readiness.title"></h2>
+      <p class="section-desc" data-label="readiness.description"></p>
+      <div class="card"><div class="field-label" data-label="readiness.transition"></div><div class="field-value" id="directionTransition"></div></div>
+      <h3 data-label="readiness.findings"></h3><div id="findings"></div>
+      <h3 data-label="readiness.componentScope"></h3><div class="scope-grid" id="componentScope"></div>
+      <div class="grid">
+        <div><h3 data-label="readiness.physicalExceptions"></h3><div class="list" id="physicalExceptions"></div></div>
+        <div><h3 data-label="readiness.scriptFonts"></h3><div class="list" id="scriptFonts"></div></div>
+      </div>
+      <h3 data-label="readiness.unavailableLocales"></h3><div class="list" id="unavailableLocales"></div>
+    </section>
+    <section class="section" id="tab-verification">
+      <h2 data-label="verification.title"></h2>
+      <p class="section-desc" data-label="verification.description"></p>
+      <h3 data-label="verification.checks"></h3><div class="list" id="validationChecks"></div>
+      <h3 data-label="verification.limitations"></h3><div class="list" id="limitations"></div>
+    </section>
+  </main>
+</div>
+<footer data-label="footer.aiWarning"></footer>
+<script id="siteNameData" type="application/json">{"text":"CaseFlow"}</script>
+<script id="summaryData" type="application/json">{"text":"Añadir inglés británico (en-GB) a la interfaz del portal CaseFlow, con español (es-ES) como idioma de origen y por defecto. Cambio de idioma en tiempo de ejecución con react-i18next, sin recargar la página. Solo se localiza la interfaz de la SPA: los datos simulados (asuntos, descripciones y nombres de tipos, que en producción vendrán de Dataverse) no se traducen, y no se añaden idiomas al entorno de Dataverse."}</script>
+<script id="metaData" type="application/json">{"framework":"React","invocationContext":"create-site","operation":"create","existingLocalizationDetected":false}</script>
+<script id="labelsData" type="application/json">{"navigation":{"group":"Plan de localización","overview":"Resumen","languages":"Idiomas","changes":"Cambios","readiness":"Preparación bidireccional","verification":"Verificación"},"overview":{"title":"Resumen de la localización","description":"Plan de implementación de la localización de {siteName}","framework":"Framework","invocation":"Invocación","operation":"Operación","existingSetup":"Localización existente","configuration":"Configuración aprobada","frameworkEvidence":"Evidencia del framework","existingDetails":"Configuración existente","conflicts":"Conflictos","noConflicts":"No se han detectado conflictos."},"configuration":{"package":"Paquete","mode":"Modo","defaultLocale":"Idioma por defecto","translation":"Relleno de traducciones","selector":"Selector de idioma","verification":"Verificación del paquete","selection":"Selección del paquete","evidenceSource":"Origen de la evidencia","evidence":"Evidencia","initialization":"Evidencia de inicialización","rootRepair":"Corrección del documento raíz"},"languages":{"title":"Idiomas","description":"Idiomas de origen, existentes y añadidos","language":"Idioma","locale":"Configuración regional","direction":"Dirección","roles":"Funciones","availability":"Disponibilidad"},"changes":{"title":"Archivos y paquetes","description":"Cambios exactos tras la aprobación","path":"Ruta o paquete","action":"Acción","reason":"Motivo"},"readiness":{"title":"Preparación bidireccional","description":"Transición de dirección, hallazgos y corrección prevista","transition":"Transición del conjunto de direcciones","findings":"Hallazgos","noFindings":"Sin hallazgos.","location":"Ubicación","rule":"Regla","scope":"Alcance","affectedLocales":"Idiomas afectados","remediation":"Corrección prevista","componentScope":"Alcance de revisión de componentes","component":"Componente","classification":"Clasificación","reason":"Motivo","states":"Estados aplicables","viewports":"Anchos aplicables","checks":"Comprobaciones previstas","physicalExceptions":"Excepciones físicas","scriptFonts":"Cambios de tipografía por escritura","unavailableLocales":"Idiomas pendientes de corrección","none":"Ninguno."},"verification":{"title":"Verificación y limitaciones","description":"Comprobaciones antes de la revisión","checks":"Comprobaciones","limitations":"Limitaciones conocidas","noLimitations":"Sin limitaciones conocidas."},"status":{"new":"Nuevo","preserved":"Conservado","changed":"Cambiado","create":"Crear","update":"Actualizar","preserve":"Conservar","replace":"Sustituir","skip":"Omitir","source":"Origen","default":"Por defecto","existing":"Existente","added":"Añadido","available":"Disponible","pendingRemediation":"Pendiente de corrección","verified":"Verificado","unverified":"Sin verificar","yes":"Sí","no":"No"},"packageSelection":{"recommended":"Recomendado","alternative":"Alternativo","preserved":"Conservado"},"evidenceSource":{"knownCapability":"Capacidad conocida","packageDocumentation":"Documentación del paquete","officialDocumentation":"Documentación oficial","userApproved":"Aprobado por la persona usuaria"},"severity":{"error":"Error","review":"Revisión"},"classification":{"directionNeutral":"Neutral respecto a la dirección","directionAware":"Sensible a la dirección","directionFixed":"Dirección fija","unknownThirdParty":"Desconocido o de terceros"},"viewport":{"desktop":"Escritorio","narrow":"Estrecho o móvil"},"operation":{"create":"Crear localización","addLanguages":"Añadir idiomas","repair":"Reparar","reconfigure":"Reconfigurar"},"invocation":{"direct":"Directa","createSite":"Desde create-site"},"footer":{"aiWarning":"El contenido generado por IA puede contener errores"}}</script>
+<script id="discoveryData" type="application/json">{"frameworkEvidence":["Dependencias react y react-dom en package.json","Proyecto Vite con powerpages.config.json"],"existingSetup":["Sin localización previa; index.html declara lang=\"es-ES\" y dir=\"ltr\""],"conflicts":[]}</script>
+<script id="configData" type="application/json">{"package":{"value":"react-i18next 18.0.3 (con i18next 27.2.13)","name":"react-i18next","version":"18.0.3","status":"new","verification":"verified","selection":"recommended","evidenceSource":"known-capability","evidenceUrl":"https://www.npmjs.com/package/react-i18next","initializationEvidence":null},"mode":{"value":"runtime","status":"new","description":"Cambio de idioma en el navegador sin recargar; preferencia guardada en localStorage"},"defaultLocale":{"value":"es-ES","status":"preserved","description":"Idioma de origen detectado en index.html"},"translation":{"method":"agent","value":"Generadas por el agente","description":"Traducción al inglés británico durante la autoría, escrita en src/i18n/locales/en-GB.json","warning":"AI translations may contain errors - please verify them before publishing."},"selector":{"value":"Selector nativo «Idioma» en la cabecera compartida","description":"Llama a switchLocale del coordinador; actualiza lang/dir y conserva ruta y datos del formulario"},"rootDocumentRepair":null}</script>
+<script id="localesData" type="application/json">[{"language":"Español (España)","locale":"es-ES","direction":"ltr","roles":["source","default","existing"],"availability":"available"},{"language":"Inglés (Reino Unido)","locale":"en-GB","direction":"ltr","roles":["added"],"availability":"available"}]</script>
+<script id="filesData" type="application/json">[{"path":"react-i18next@18.0.3","action":"create","reason":"Integración de i18next con React (instalación exacta)"},{"path":"i18next@27.2.13","action":"create","reason":"Dependencia obligatoria de react-i18next (instalación exacta)"},{"path":"package.json","action":"update","reason":"Dependencias exactas nuevas"},{"path":"package-lock.json","action":"update","reason":"Procedencia de los paquetes instalados"},{"path":"src/i18n/index.ts","action":"create","reason":"Inicialización única de i18next"},{"path":"src/i18n/localeCoordinator.ts","action":"create","reason":"Único responsable de cambiar idioma, lang, dir y persistencia"},{"path":"src/i18n/localeAvailability.ts","action":"create","reason":"Módulo gestionado isLocaleAvailable para selector y detección"},{"path":"src/i18n/locales/es-ES.json","action":"create","reason":"Textos de interfaz en español extraídos del código"},{"path":"src/i18n/locales/en-GB.json","action":"create","reason":"Traducción al inglés británico generada por el agente"},{"path":"src/components/LanguageSelector.tsx","action":"create","reason":"Selector de idioma accesible"},{"path":".powerpages-localization.json","action":"create","reason":"Manifiesto de localización"},{"path":"src/main.tsx","action":"update","reason":"Cargar i18n antes de renderizar"},{"path":"src/components/Layout.tsx","action":"update","reason":"Textos traducibles y selector en la cabecera"},{"path":"src/components/StatusBadge.tsx","action":"update","reason":"Etiqueta de estado traducida"},{"path":"src/components/StatusTrack.tsx","action":"update","reason":"Hitos traducidos"},{"path":"src/components/FormField.tsx","action":"update","reason":"Texto «obligatorio» y prefijo de error traducidos"},{"path":"src/constants/requestStatus.ts","action":"update","reason":"El mapa único pasa a apuntar a claves de traducción; los valores numéricos no cambian"},{"path":"src/lib/format.ts","action":"update","reason":"Fechas con Intl en el idioma activo"},{"path":"src/hooks/useDocumentTitle.ts","action":"update","reason":"Título actualizado al cambiar de idioma"},{"path":"src/pages/Home.tsx","action":"update","reason":"Extracción de textos"},{"path":"src/pages/NewRequest.tsx","action":"update","reason":"Extracción de textos y mensajes de validación"},{"path":"src/pages/MyRequests.tsx","action":"update","reason":"Extracción de textos"},{"path":"src/pages/RequestDetail.tsx","action":"update","reason":"Extracción de textos"},{"path":"src/App.tsx","action":"update","reason":"Texto de página no encontrada"},{"path":"src/styles/theme.css","action":"update","reason":"Estilo del selector de idioma"},{"path":"src/data/mockData.ts","action":"preserve","reason":"Son datos de registros (Dataverse), no textos de interfaz"},{"path":"src/types/dataverse.ts","action":"preserve","reason":"Sin textos visibles"},{"path":"src/services/requestService.ts","action":"preserve","reason":"La UI muestra sus propios mensajes de error"},{"path":"index.html","action":"preserve","reason":"lang/dir estáticos ya correctos; el coordinador los actualiza en ejecución"}]</script>
+<script id="readinessData" type="application/json">{"transition":"ltr-only → ltr-only","findings":[],"componentScope":[{"component":"Cabecera y navegación (Layout)","classification":"direction-aware","reason":"Navegación horizontal y menú móvil","states":["menú cerrado","menú abierto","enlace actual"],"viewports":["desktop","narrow"],"checks":["LTR y pseudo-RTL","orden de foco","textos ingleses más largos sin recorte"]},{"component":"Selector de idioma","classification":"direction-aware","reason":"Control nativo en la cabecera que cambia lang/dir","states":["español activo","inglés activo"],"viewports":["desktop","narrow"],"checks":["cambio sin recarga","conserva ruta y formulario","persistencia"]},{"component":"Formulario Nueva solicitud (compuesto)","classification":"direction-aware","reason":"Etiquetas, ayudas, contador, errores y resumen de errores","states":["vacío","con errores","con valor","guardado"],"viewports":["desktop","narrow"],"checks":["dir adaptativo","mensajes traducidos junto al campo","valores conservados al cambiar idioma"]},{"component":"Tabla Mis solicitudes","classification":"direction-aware","reason":"Columnas y filas apiladas en móvil","states":["cargando","con datos","vacío","error"],"viewports":["desktop","narrow"],"checks":["cabeceras y etiquetas data-label traducidas","fechas Intl"]},{"component":"Recorrido de estado","classification":"direction-aware","reason":"Secuencia de hitos","states":["borrador","en tramitación","resuelta"],"viewports":["desktop","narrow"],"checks":["orden en pseudo-RTL","textos traducidos"]},{"component":"Insignia de estado","classification":"direction-neutral","reason":"Icono y texto en línea","states":["todos los estados públicos"],"viewports":["desktop"],"checks":["herencia de dirección"]},{"component":"Referencia de solicitud","classification":"direction-fixed","reason":"Identificador de máquina, siempre LTR","states":["con referencia","sin asignar"],"viewports":["desktop"],"checks":["UI circundante en ambas direcciones"]},{"component":"Detalle de solicitud","classification":"direction-aware","reason":"Lista de datos y descripción","states":["cargando","cargado","no disponible"],"viewports":["desktop","narrow"],"checks":["fechas Intl","descripción con dir=auto"]}],"physicalExceptions":[],"scriptFonts":[],"unavailableLocales":[]}</script>
+<script id="validationData" type="application/json">[{"id":"independent-validator","description":"Validador de localización del plugin"},{"id":"project-build","description":"npm run build sin errores"},{"id":"package-initialization","description":"i18next se inicializa una sola vez en src/i18n/index.ts"},{"id":"resource-completeness","description":"Mismas claves en es-ES y en-GB"},{"id":"protected-tokens","description":"Variables {{...}} idénticas en ambas traducciones"},{"id":"locale-navigation","description":"El selector cambia de idioma en todas las rutas"},{"id":"locale-state","description":"Ruta, foco y datos del formulario se conservan al cambiar"},{"id":"fallback-behavior","description":"Valor guardado inválido vuelve a es-ES"},{"id":"document-lang-dir","description":"html[lang] y html[dir] siguen al idioma activo"},{"id":"browser-console","description":"Sin errores de localización en consola"},{"id":"representative-routes","description":"Las 4 rutas en es-ES, en-GB y pseudo-RTL"},{"id":"bidirectional-content","description":"Asuntos y referencias aislados con bdi / dir"},{"id":"localized-formatting","description":"Fechas con Intl según el idioma activo"},{"id":"script-fonts","description":"IBM Plex Sans y Newsreader cubren el alfabeto latino de ambos idiomas"},{"id":"directional-components","description":"Icono de volver y recorrido de estado en pseudo-RTL"},{"id":"accessibility","description":"axe-core sin infracciones críticas ni graves en ambos idiomas"}]</script>
+<script id="limitationsData" type="application/json">["Los datos simulados (asuntos, descripciones y nombres de tipo) siguen en español: son contenido de registros, no de interfaz; en la iteración 3 vendrán de Dataverse.","La meta description estática de index.html permanece en español."]</script>
+<script>
+function readData(id){return JSON.parse(document.getElementById(id).textContent)}
+function esc(value){const node=document.createElement('div');node.textContent=value==null?'':String(value);return node.innerHTML}
+const LABELS=readData('labelsData'),CONFIG=readData('configData'),LOCALES=readData('localesData');
+const FILES=readData('filesData'),READINESS=readData('readinessData'),VALIDATION=readData('validationData'),LIMITATIONS=readData('limitationsData');
+const META=readData('metaData'),DISCOVERY=readData('discoveryData');
+function label(path){return path.split('.').reduce((value,key)=>value&&value[key],LABELS)||path}
+function status(value){return label('status.'+String(value).replace(/-([a-z])/g,(_,c)=>c.toUpperCase()))}
+function list(containerId,items,emptyLabel,technical){
+  const node=document.getElementById(containerId);
+  node.innerHTML=items.length?items.map(item=>'<div class="list-item"><span class="list-mark">✓</span><div'+(technical?' class="mono"':'')+'>'+esc(item)+'</div></div>').join(''):'<div class="empty">'+esc(label(emptyLabel))+'</div>';
+}
+document.querySelectorAll('[data-label]').forEach(node=>{node.textContent=label(node.dataset.label)});
+document.querySelectorAll('.nav-btn').forEach(button=>button.addEventListener('click',()=>{
+  document.querySelectorAll('.nav-btn').forEach(item=>item.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(item=>item.classList.remove('active'));
+  button.classList.add('active');document.getElementById('tab-'+button.dataset.tab).classList.add('active');
+}));
+const overview=document.getElementById('overviewDescription'),parts=label('overview.description').split('{siteName}');
+overview.append(document.createTextNode(parts[0]));const siteName=document.createElement('bdi');siteName.dir='auto';siteName.textContent=readData('siteNameData').text;overview.append(siteName);overview.append(document.createTextNode(parts.slice(1).join('{siteName}')));
+document.getElementById('summary').textContent=readData('summaryData').text;
+const overviewItems=[
+  [label('overview.framework'),META.framework,true],
+  [label('overview.invocation'),label('invocation.'+(META.invocationContext==='create-site'?'createSite':'direct'))],
+  [label('overview.operation'),label('operation.'+({'add-languages':'addLanguages'}[META.operation]||META.operation))],
+  [label('overview.existingSetup'),label('status.'+(META.existingLocalizationDetected?'yes':'no'))]
+];
+document.getElementById('overviewGrid').innerHTML=overviewItems.map(item=>'<div class="card"><div class="field-label">'+esc(item[0])+'</div><div class="field-value'+(item[2]?' mono':'')+'">'+esc(item[1])+'</div></div>').join('');
+list('frameworkEvidence',DISCOVERY.frameworkEvidence,'readiness.none');
+list('existingDetails',DISCOVERY.existingSetup,'readiness.none');
+list('conflicts',DISCOVERY.conflicts,'overview.noConflicts');
+function configCard(labelPath,item,extra,technical,showStatus){
+  return '<div class="card"><div class="config-head"><div><div class="field-label">'+esc(label(labelPath))+'</div><div class="field-value'+(technical?' mono':'')+'">'+esc(item.value)+'</div></div>'+(showStatus?'<span class="status status-'+item.status+'">'+esc(status(item.status))+'</span>':'')+'</div>'+(item.description?'<div class="field-desc">'+esc(item.description)+'</div>':'')+(extra||'')+'</div>';
+}
+let packageExtra='<div class="field-desc"><strong>'+esc(label('configuration.verification'))+':</strong> '+esc(status(CONFIG.package.verification))+'</div>';
+packageExtra+='<div class="field-desc"><strong>'+esc(label('configuration.selection'))+':</strong> '+esc(label('packageSelection.'+CONFIG.package.selection))+'</div>';
+packageExtra+='<div class="field-desc"><strong>'+esc(label('configuration.evidenceSource'))+':</strong> '+esc(label('evidenceSource.'+CONFIG.package.evidenceSource.replace(/-([a-z])/g,(_,c)=>c.toUpperCase())))+'</div>';
+if(CONFIG.package.evidenceUrl)packageExtra+='<div class="field-desc"><strong>'+esc(label('configuration.evidence'))+':</strong> <span class="mono">'+esc(CONFIG.package.evidenceUrl)+'</span></div>';
+if(CONFIG.package.initializationEvidence)packageExtra+='<div class="field-desc"><strong>'+esc(label('configuration.initialization'))+':</strong> <span class="mono">'+esc(CONFIG.package.initializationEvidence.file)+' · '+esc(CONFIG.package.initializationEvidence.marker)+'</span></div>';
+document.getElementById('configurationGrid').innerHTML=
+  configCard('configuration.package',CONFIG.package,packageExtra,true,true)+configCard('configuration.mode',CONFIG.mode,'',true,true)+configCard('configuration.defaultLocale',CONFIG.defaultLocale,'',true,true)+configCard('configuration.translation',CONFIG.translation,'',false,false)+configCard('configuration.selector',CONFIG.selector,'',false,false);
+if(CONFIG.translation.warning)document.getElementById('configurationGrid').insertAdjacentHTML('afterend','<div class="warning">'+esc(CONFIG.translation.warning)+'</div>');
+if(CONFIG.rootDocumentRepair){const repair=CONFIG.rootDocumentRepair;document.getElementById('rootRepair').innerHTML='<h3>'+esc(label('configuration.rootRepair'))+'</h3><div class="card mono">'+esc(repair.file)+' · lang="'+esc(repair.lang)+'" dir="'+esc(repair.dir)+'"</div>'}
+document.getElementById('localesGrid').innerHTML=LOCALES.map(locale=>'<div class="locale-card"><div class="locale-name">'+esc(locale.language)+'</div><div class="locale-code">'+esc(locale.locale)+'</div><div class="field-desc">'+esc(label('languages.direction'))+': <bdi dir="ltr">'+esc(locale.direction)+'</bdi></div><div class="chip-row">'+locale.roles.map(role=>'<span class="status status-'+esc(role)+'">'+esc(status(role))+'</span>').join('')+'<span class="status status-'+esc(locale.availability)+'">'+esc(status(locale.availability))+'</span></div></div>').join('');
+document.getElementById('filesBody').innerHTML=FILES.map(file=>'<tr><td class="mono">'+esc(file.path)+'</td><td><span class="status status-'+esc(file.action)+'">'+esc(status(file.action))+'</span></td><td>'+esc(file.reason)+'</td></tr>').join('');
+document.getElementById('directionTransition').textContent=READINESS.transition;
+document.getElementById('findings').innerHTML=READINESS.findings.length?READINESS.findings.map(finding=>'<article class="finding '+(finding.severity==='review'?'review':'')+'"><div class="finding-title"><span>'+esc(finding.message)+'</span><span class="status status-'+esc(finding.severity==='review'?'pending-remediation':'changed')+'">'+esc(label('severity.'+finding.severity))+'</span></div><div class="finding-meta"><span class="mono">'+esc(finding.file)+(finding.line?' · '+esc(finding.line):'')+'</span> · '+esc(label('readiness.rule'))+': <span class="mono">'+esc(finding.rule)+'</span> · '+esc(label('readiness.scope'))+': <span class="mono">'+esc(finding.scope)+'</span> · '+esc(label('readiness.affectedLocales'))+': <span class="mono">'+esc((finding.affectedLocales||[]).join(', '))+'</span></div>'+(finding.remediation?'<div class="finding-remediation"><strong>'+esc(label('readiness.remediation'))+':</strong> '+esc(finding.remediation)+'</div>':'')+'</article>').join(''):'<div class="empty">'+esc(label('readiness.noFindings'))+'</div>';
+const classificationLabels={'direction-neutral':'directionNeutral','direction-aware':'directionAware','direction-fixed':'directionFixed','unknown-third-party':'unknownThirdParty'};
+document.getElementById('componentScope').innerHTML=READINESS.componentScope.map(item=>'<article class="scope-card"><div class="scope-head"><div class="scope-name">'+esc(item.component)+'</div><span class="status status-existing">'+esc(label('classification.'+classificationLabels[item.classification]))+'</span></div><div class="field-desc"><strong>'+esc(label('readiness.reason'))+':</strong> '+esc(item.reason)+'</div><div class="scope-meta"><div class="field-label">'+esc(label('readiness.states'))+'</div><div class="scope-chips">'+item.states.map(value=>'<span class="status status-source">'+esc(value)+'</span>').join('')+'</div></div><div class="scope-meta"><div class="field-label">'+esc(label('readiness.viewports'))+'</div><div class="scope-chips">'+item.viewports.map(value=>'<span class="status status-default">'+esc(label('viewport.'+value))+'</span>').join('')+'</div></div><div class="scope-meta"><div class="field-label">'+esc(label('readiness.checks'))+'</div><div class="list">'+item.checks.map(value=>'<div class="list-item"><span class="list-mark">✓</span><div>'+esc(value)+'</div></div>').join('')+'</div></div></article>').join('');
+list('physicalExceptions',READINESS.physicalExceptions,'readiness.none');
+list('scriptFonts',READINESS.scriptFonts,'readiness.none');
+list('unavailableLocales',READINESS.unavailableLocales,'readiness.none',true);
+list('validationChecks',VALIDATION.map(item=>item.description),'readiness.none');
+list('limitations',LIMITATIONS,'verification.noLimitations');
+</script>
+</body>
+</html>

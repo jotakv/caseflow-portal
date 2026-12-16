@@ -1,0 +1,170 @@
+{
+  "common": {
+    "siteName": "CaseFlow",
+    "tagline": "Portal de solicitudes",
+    "required": "(obligatorio)",
+    "errorPrefix": "Error: ",
+    "notSubmitted": "Sin enviar",
+    "unassigned": "Sin asignar",
+    "noType": "Sin tipo",
+    "noDescription": "Sin descripción.",
+    "empty": "—"
+  },
+  "layout": {
+    "skipLink": "Saltar al contenido",
+    "brandLabel": "CaseFlow, ir al inicio",
+    "menu": "Menú",
+    "navLabel": "Principal",
+    "footerDemo": "Versión de demostración local: los datos mostrados son simulados."
+  },
+  "nav": {
+    "home": "Inicio",
+    "newRequest": "Nueva solicitud",
+    "myRequests": "Mis solicitudes"
+  },
+  "language": {
+    "label": "Idioma",
+    "names": {
+      "es-ES": "Español",
+      "en-GB": "English (UK)"
+    }
+  },
+  "status": {
+    "draft": { "label": "Borrador", "hint": "Todavía no la has enviado." },
+    "submitted": { "label": "Enviada", "hint": "La hemos recibido y está pendiente de revisión." },
+    "inReview": { "label": "En revisión", "hint": "Se está revisando tu solicitud." },
+    "inProcess": { "label": "En tramitación", "hint": "El equipo está trabajando en tu solicitud." },
+    "moreInfo": { "label": "Pendiente de tu información", "hint": "Necesitamos que aportes información adicional." },
+    "approved": { "label": "Aprobada", "hint": "Tu solicitud ha sido aprobada." },
+    "rejected": { "label": "Rechazada", "hint": "Tu solicitud no ha sido aprobada." },
+    "closed": { "label": "Cerrada", "hint": "El expediente está finalizado." },
+    "unknown": { "label": "Estado no disponible", "hint": "No podemos mostrar el estado en este momento." }
+  },
+  "track": {
+    "label": "Recorrido de la solicitud",
+    "sampleLabel": "Recorrido de ejemplo",
+    "steps": {
+      "draft": "Borrador",
+      "submitted": "Enviada",
+      "processing": "En tramitación",
+      "resolved": "Resuelta"
+    },
+    "state": {
+      "done": "Completado",
+      "current": "Paso actual",
+      "todo": "Pendiente"
+    }
+  },
+  "home": {
+    "eyebrow": "Portal ciudadano",
+    "title": "Tus solicitudes, en un solo lugar",
+    "lead": "Presenta tu solicitud a la administración y consulta en qué punto está, cuando quieras y sin desplazarte.",
+    "login": "Iniciar sesión",
+    "loginMessage": "El inicio de sesión estará disponible en una próxima versión. Mientras tanto puedes recorrer el portal con datos de demostración.",
+    "prepare": "Preparar una solicitud",
+    "sampleSubmitted": "Enviada",
+    "sampleUpdated": "Última actualización",
+    "sampleCaption": "Así verás el seguimiento de cada solicitud: referencia, estado explicado con palabras y fechas clave.",
+    "howTitle": "Cómo funciona",
+    "steps": {
+      "prepare": {
+        "title": "Prepara tu solicitud",
+        "text": "Elige el tipo de trámite, escribe el asunto y describe lo que necesitas. Puedes guardarla como borrador y completarla después."
+      },
+      "submit": {
+        "title": "Envíala cuando esté lista",
+        "text": "Al enviarla recibirás una referencia para identificarla en cualquier momento."
+      },
+      "follow": {
+        "title": "Sigue su estado",
+        "text": "Consulta en «Mis solicitudes» en qué punto está y si necesitamos algo más de ti."
+      }
+    },
+    "legendTitle": "Qué significa cada estado",
+    "legendText": "Usamos un lenguaje claro para que sepas siempre qué está pasando y si te toca hacer algo.",
+    "demoNotice": "Esta es una versión de demostración. Las solicitudes que ves son ficticias y lo que guardes se pierde al recargar la página."
+  },
+  "newRequest": {
+    "title": "Nueva solicitud",
+    "heading": "Prepara tu solicitud",
+    "lead": "Rellena los datos básicos y guárdala como borrador. Podrás revisarla antes de enviarla.",
+    "allRequired": "Todos los campos son obligatorios.",
+    "summaryTitleOne": "Revisa el siguiente campo",
+    "summaryTitleOther": "Revisa los siguientes campos",
+    "typeLabel": "Tipo de solicitud",
+    "typeHint": "Elige el trámite que quieres solicitar.",
+    "typePlaceholder": "Selecciona un tipo",
+    "typeLoading": "Cargando tipos…",
+    "typeLoadError": "No hemos podido cargar los tipos de solicitud. Recarga la página para intentarlo de nuevo.",
+    "subjectLabel": "Asunto",
+    "subjectHint": "Un título breve que te ayude a reconocer la solicitud.",
+    "counter": "{{count}} de {{max}} caracteres",
+    "descriptionLabel": "Descripción",
+    "descriptionHint": "Explica qué necesitas, dónde y cualquier dato que ayude a tramitarla.",
+    "save": "Guardar borrador",
+    "saving": "Guardando…",
+    "cancel": "Cancelar",
+    "errors": {
+      "typeRequired": "Selecciona el tipo de solicitud.",
+      "subjectRequired": "Escribe el asunto de tu solicitud.",
+      "subjectTooLong": "El asunto no puede superar los {{max}} caracteres. Ahora tiene {{count}}.",
+      "descriptionRequired": "Describe tu solicitud para que podamos tramitarla.",
+      "saveFailed": "No hemos podido guardar el borrador. Revisa los datos e inténtalo de nuevo."
+    },
+    "savedTitle": "Borrador guardado.",
+    "savedText": "«{{subject}}» está en «Mis solicitudes» con el estado Borrador. Todavía no se ha enviado.",
+    "viewDraft": "Ver el borrador",
+    "another": "Preparar otra solicitud",
+    "asideTitle": "¿Qué es un borrador?",
+    "aside1": "Se guarda solo para ti y no se envía a la administración.",
+    "aside2": "Aparece en «Mis solicitudes» con el estado Borrador.",
+    "aside3": "Recibirá su referencia cuando la envíes."
+  },
+  "myRequests": {
+    "title": "Mis solicitudes",
+    "heading": "Tus solicitudes",
+    "lead": "Consulta el estado de cada solicitud y abre su detalle para ver toda la información.",
+    "newRequest": "Nueva solicitud",
+    "loadError": "No hemos podido cargar tus solicitudes. Recarga la página o inténtalo de nuevo más tarde.",
+    "empty": "Todavía no tienes solicitudes.",
+    "emptyAction": "Prepara tu primera solicitud",
+    "captionLoading": "Cargando tus solicitudes",
+    "caption": "Tus solicitudes: {{count}}. La más reciente primero.",
+    "viewDetail": ", ver detalle",
+    "columns": {
+      "reference": "Referencia",
+      "subject": "Asunto",
+      "type": "Tipo",
+      "status": "Estado",
+      "submittedOn": "Fecha de envío",
+      "updatedOn": "Última actualización"
+    }
+  },
+  "detail": {
+    "title": "Detalle de solicitud",
+    "titleWithReference": "Solicitud {{reference}}",
+    "titleDraft": "Borrador de solicitud",
+    "back": "Volver a Mis solicitudes",
+    "loading": "Cargando la solicitud",
+    "notFoundTitle": "Solicitud no disponible",
+    "notFoundBefore": "No encontramos esta solicitud entre las tuyas. Comprueba el enlace o vuelve a",
+    "notFoundLink": "Mis solicitudes",
+    "loadError": "No hemos podido cargar la solicitud. Inténtalo de nuevo más tarde.",
+    "referenceLabel": "Referencia",
+    "draftNoReference": "Borrador sin referencia",
+    "statusHeading": "Estado: {{status}}.",
+    "description": "Descripción",
+    "data": "Datos de la solicitud",
+    "reference": "Referencia",
+    "referencePending": "Se asignará al enviarla",
+    "type": "Tipo de solicitud",
+    "submittedOn": "Fecha de envío",
+    "notSubmittedYet": "Todavía no se ha enviado",
+    "updatedOn": "Última actualización"
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "text": "La dirección no existe.",
+    "back": "Volver al inicio"
+  }
+}

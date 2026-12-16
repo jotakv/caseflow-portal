@@ -1,20 +1,20 @@
+import { useTranslation } from 'react-i18next'
 import { getPublicStatus, type StatusStage } from '../constants/requestStatus'
 import Icon from './Icon'
 
-const STEPS: { stage: StatusStage; label: string }[] = [
-  { stage: 'draft', label: 'Borrador' },
-  { stage: 'submitted', label: 'Enviada' },
-  { stage: 'processing', label: 'En tramitación' },
-  { stage: 'resolved', label: 'Resuelta' },
+const STEPS: { stage: StatusStage; key: string }[] = [
+  { stage: 'draft', key: 'track.steps.draft' },
+  { stage: 'submitted', key: 'track.steps.submitted' },
+  { stage: 'processing', key: 'track.steps.processing' },
+  { stage: 'resolved', key: 'track.steps.resolved' },
 ]
 
-const STATE_TEXT = { done: 'Completado', current: 'Paso actual', todo: 'Pendiente' } as const
-
 /** Recorrido de estado: cada hito se describe con texto e icono, no solo con color. */
-export default function StatusTrack({ code, label = 'Recorrido de la solicitud' }: { code: number; label?: string }) {
+export default function StatusTrack({ code, label }: { code: number; label?: string }) {
+  const { t } = useTranslation()
   const current = STEPS.findIndex((s) => s.stage === getPublicStatus(code).stage)
   return (
-    <ol className="status-track" aria-label={label}>
+    <ol className="status-track" aria-label={label ?? t('track.label')}>
       {STEPS.map((step, index) => {
         const state = index < current ? 'done' : index === current ? 'current' : 'todo'
         return (
@@ -28,8 +28,8 @@ export default function StatusTrack({ code, label = 'Recorrido de la solicitud' 
               {state === 'done' ? <Icon name="check" size={16} /> : <span aria-hidden="true">{index + 1}</span>}
             </span>
             <span className="status-track__text">
-              {step.label}
-              <span className="status-track__state">{STATE_TEXT[state]}</span>
+              {t(step.key)}
+              <span className="status-track__state">{t(`track.state.${state}`)}</span>
             </span>
           </li>
         )

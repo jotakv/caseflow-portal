@@ -608,3 +608,19 @@ a:hover { color: var(--color-primary-hover); text-decoration-thickness: 2px; }
 
 /* Iconos que siguen la progresión de lectura */
 [dir='rtl'] .icon-directional { transform: scaleX(-1); }
+
+/* ---------- Herramientas de cabecera y selector de idioma ---------- */
+.site-header__tools { display: flex; align-items: center; gap: var(--space-3); }
+.language-selector .select--compact {
+  min-block-size: 44px;
+  inline-size: auto;
+  padding-block: var(--space-2);
+  padding-inline: var(--space-4) var(--space-10);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.form-note { margin: 0; }
+.title-row__heading { margin: 0; }
+.skeleton-stack { display: grid; gap: var(--space-3); }
+.skeleton--short { inline-size: 40%; }

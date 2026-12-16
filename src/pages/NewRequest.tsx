@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import FormField, { describedBy } from '../components/FormField'
 import Icon from '../components/Icon'
@@ -16,7 +17,9 @@ interface Values {
   description: string
 }
 
-type Errors = Partial<Record<keyof Values, string>>
+/** Errores como claves de traducción + parámetros, para que cambien con el idioma. */
+type FieldError = { key: string; params?: Record<string, number> }
+type Errors = Partial<Record<keyof Values, FieldError>>
 
 const FIELD_IDS: Record<keyof Values, string> = {
   requestTypeId: 'tipo-solicitud',
@@ -28,12 +31,12 @@ const EMPTY: Values = { requestTypeId: '', subject: '', description: '' }
 
 function validate(values: Values): Errors {
   const errors: Errors = {}
-  if (!values.requestTypeId) errors.requestTypeId = 'Selecciona el tipo de solicitud.'
+  if (!values.requestTypeId) errors.requestTypeId = { key: 'newRequest.errors.typeRequired' }
   const subject = values.subject.trim()
-  if (!subject) errors.subject = 'Escribe el asunto de tu solicitud.'
+  if (!subject) errors.subject = { key: 'newRequest.errors.subjectRequired' }
   else if (subject.length > SUBJECT_MAX_LENGTH)
-    errors.subject = `El asunto no puede superar los ${SUBJECT_MAX_LENGTH} caracteres. Ahora tiene ${subject.length}.`
-  if (!values.description.trim()) errors.description = 'Describe tu solicitud para que podamos tramitarla.'
+    errors.subject = { key: 'newRequest.errors.subjectTooLong', params: { max: SUBJECT_MAX_LENGTH, count: subject.length } }
+  if (!values.description.trim()) errors.description = { key: 'newRequest.errors.descriptionRequired' }
   return errors
 }
 
@@ -41,7 +44,8 @@ function validate(values: Values): Errors {
 const adaptiveDir = (value: string) => (value ? 'auto' : undefined)
 
 export default function NewRequest() {
-  useDocumentTitle('Nueva solicitud')
+  const { t } = useTranslation()
+  useDocumentTitle(t('newRequest.title'))
 
   const [types, setTypes] = useState<RequestTypeOption[] | null>(null)
   const [loadError, setLoadError] = useState(false)
@@ -49,7 +53,7 @@ export default function NewRequest() {
   const [errors, setErrors] = useState<Errors>({})
   const [submitted, setSubmitted] = useState(false)
   const [saving, setSaving] = useState(false)
-  const [saveError, setSaveError] = useState('')
+  const [saveError, setSaveError] = useState(false)
   const [saved, setSaved] = useState<RequestView | null>(null)
   const summaryRef = useRef<HTMLDivElement>(null)
   const successRef = useRef<HTMLDivElement>(null)
@@ -69,6 +73,11 @@ export default function NewRequest() {
     if (saved) successRef.current?.focus()
   }, [saved])
 
+  const errorText = (field: keyof Values) => {
+    const e = errors[field]
+    return e ? t(e.key, e.params ?? {}) : undefined
+  }
+
   const update = (field: keyof Values, value: string) => {
     const next = { ...values, [field]: value }
     setValues(next)
@@ -79,7 +88,7 @@ export default function NewRequest() {
   const onSubmit = async (event: FormEvent) => {
     event.preventDefault()
     setSubmitted(true)
-    setSaveError('')
+    setSaveError(false)
     const found = validate(values)
     setErrors(found)
     if (Object.keys(found).length) {
@@ -90,7 +99,7 @@ export default function NewRequest() {
     try {
       setSaved(await requestService.saveDraft(values))
     } catch {
-      setSaveError('No hemos podido guardar el borrador. Revisa los datos e inténtalo de nuevo.')
+      setSaveError(true)
     } finally {
       setSaving(false)
     }
@@ -105,16 +114,15 @@ export default function NewRequest() {
 
   const errorEntries = (Object.keys(errors) as (keyof Values)[]).filter((k) => errors[k])
   const subjectLength = values.subject.trim().length
-  const selectedType = types?.find((t) => t.id === values.requestTypeId)
+  const selectedType = types?.find((type) => type.id === values.requestTypeId)
+  const typeHint = selectedType?.description ?? t('newRequest.typeHint')
 
   return (
     <div className="container page">
       <header className="page-header">
-        <p className="eyebrow">Nueva solicitud</p>
-        <h1>Prepara tu solicitud</h1>
-        <p className="lead">
-          Rellena los datos básicos y guárdala como borrador. Podrás revisarla antes de enviarla.
-        </p>
+        <p className="eyebrow">{t('newRequest.title')}</p>
+        <h1>{t('newRequest.heading')}</h1>
+        <p className="lead">{t('newRequest.lead')}</p>
       </header>
 
       {saved ? (
@@ -122,15 +130,14 @@ export default function NewRequest() {
           <Icon name="check" />
           <div>
             <p>
-              <strong>Borrador guardado.</strong> «{saved.subject}» está en «Mis solicitudes» con el estado Borrador.
-              Todavía no se ha enviado.
+              <strong>{t('newRequest.savedTitle')}</strong> {t('newRequest.savedText', { subject: saved.subject })}
             </p>
             <div className="form-actions">
               <Link className="btn btn-primary" to={`/requests/${saved.id}`}>
-                Ver el borrador
+                {t('newRequest.viewDraft')}
               </Link>
               <button type="button" className="btn btn-secondary" onClick={startAnother}>
-                Preparar otra solicitud
+                {t('newRequest.another')}
               </button>
             </div>
           </div>
@@ -138,13 +145,15 @@ export default function NewRequest() {
       ) : (
         <div className="form-layout">
           <form className="form card form-card" noValidate onSubmit={onSubmit} aria-describedby="campos-obligatorios">
-            <p id="campos-obligatorios" className="muted" style={{ margin: 0 }}>
-              Todos los campos son obligatorios.
+            <p id="campos-obligatorios" className="muted form-note">
+              {t('newRequest.allRequired')}
             </p>
 
             {errorEntries.length > 0 ? (
               <div className="error-summary" ref={summaryRef} tabIndex={-1} role="alert" aria-labelledby="error-summary-title">
-                <h2 id="error-summary-title">Revisa {errorEntries.length === 1 ? 'el siguiente campo' : 'los siguientes campos'}</h2>
+                <h2 id="error-summary-title">
+                  {errorEntries.length === 1 ? t('newRequest.summaryTitleOne') : t('newRequest.summaryTitleOther')}
+                </h2>
                 <ul>
                   {errorEntries.map((field) => (
                     <li key={field}>
@@ -155,7 +164,7 @@ export default function NewRequest() {
                           document.getElementById(FIELD_IDS[field])?.focus()
                         }}
                       >
-                        {errors[field]}
+                        {errorText(field)}
                       </a>
                     </li>
                   ))}
@@ -166,21 +175,21 @@ export default function NewRequest() {
             {saveError ? (
               <div className="notice notice--danger" role="alert">
                 <Icon name="alert" />
-                <p>{saveError}</p>
+                <p>{t('newRequest.errors.saveFailed')}</p>
               </div>
             ) : null}
 
             <FormField
               id={FIELD_IDS.requestTypeId}
-              label="Tipo de solicitud"
+              label={t('newRequest.typeLabel')}
               required
-              hint={selectedType?.description ?? 'Elige el trámite que quieres solicitar.'}
-              error={errors.requestTypeId}
+              hint={typeHint}
+              error={errorText('requestTypeId')}
             >
               {loadError ? (
                 <p className="field__error">
                   <Icon name="alert" size={18} />
-                  No hemos podido cargar los tipos de solicitud. Recarga la página para intentarlo de nuevo.
+                  {t('newRequest.typeLoadError')}
                 </p>
               ) : (
                 <div className="select-wrap">
@@ -191,14 +200,14 @@ export default function NewRequest() {
                     value={values.requestTypeId}
                     onChange={(e) => update('requestTypeId', e.target.value)}
                     aria-invalid={errors.requestTypeId ? true : undefined}
-                    aria-describedby={describedBy(FIELD_IDS.requestTypeId, 'hint', errors.requestTypeId)}
+                    aria-describedby={describedBy(FIELD_IDS.requestTypeId, typeHint, errorText('requestTypeId'))}
                     aria-busy={types === null}
                     disabled={types === null}
                   >
-                    <option value="">{types === null ? 'Cargando tipos…' : 'Selecciona un tipo'}</option>
-                    {types?.map((t) => (
-                      <option key={t.id} value={t.id}>
-                        {t.name}
+                    <option value="">{types === null ? t('newRequest.typeLoading') : t('newRequest.typePlaceholder')}</option>
+                    {types?.map((type) => (
+                      <option key={type.id} value={type.id}>
+                        {type.name}
                       </option>
                     ))}
                   </select>
@@ -209,10 +218,10 @@ export default function NewRequest() {
 
             <FormField
               id={FIELD_IDS.subject}
-              label="Asunto"
+              label={t('newRequest.subjectLabel')}
               required
-              hint="Un título breve que te ayude a reconocer la solicitud."
-              error={errors.subject}
+              hint={t('newRequest.subjectHint')}
+              error={errorText('subject')}
               meta={
                 <span
                   id="asunto-contador"
@@ -220,7 +229,7 @@ export default function NewRequest() {
                   data-over={subjectLength > SUBJECT_MAX_LENGTH}
                   aria-live="polite"
                 >
-                  {subjectLength} de {SUBJECT_MAX_LENGTH} caracteres
+                  {t('newRequest.counter', { count: subjectLength, max: SUBJECT_MAX_LENGTH })}
                 </span>
               }
             >
@@ -234,16 +243,16 @@ export default function NewRequest() {
                 dir={adaptiveDir(values.subject)}
                 onChange={(e) => update('subject', e.target.value)}
                 aria-invalid={errors.subject ? true : undefined}
-                aria-describedby={describedBy(FIELD_IDS.subject, 'hint', errors.subject, 'asunto-contador')}
+                aria-describedby={describedBy(FIELD_IDS.subject, 'hint', errorText('subject'), 'asunto-contador')}
               />
             </FormField>
 
             <FormField
               id={FIELD_IDS.description}
-              label="Descripción"
+              label={t('newRequest.descriptionLabel')}
               required
-              hint="Explica qué necesitas, dónde y cualquier dato que ayude a tramitarla."
-              error={errors.description}
+              hint={t('newRequest.descriptionHint')}
+              error={errorText('description')}
             >
               <textarea
                 id={FIELD_IDS.description}
@@ -254,27 +263,27 @@ export default function NewRequest() {
                 dir={adaptiveDir(values.description)}
                 onChange={(e) => update('description', e.target.value)}
                 aria-invalid={errors.description ? true : undefined}
-                aria-describedby={describedBy(FIELD_IDS.description, 'hint', errors.description)}
+                aria-describedby={describedBy(FIELD_IDS.description, 'hint', errorText('description'))}
               />
             </FormField>
 
             <div className="form-actions">
               <button type="submit" className="btn btn-primary" aria-busy={saving} disabled={saving}>
                 <Icon name="save" />
-                {saving ? 'Guardando…' : 'Guardar borrador'}
+                {saving ? t('newRequest.saving') : t('newRequest.save')}
               </button>
               <Link to="/requests" className="btn btn-secondary">
-                Cancelar
+                {t('newRequest.cancel')}
               </Link>
             </div>
           </form>
 
           <aside className="aside-card" aria-labelledby="borrador-title">
-            <h2 id="borrador-title">¿Qué es un borrador?</h2>
+            <h2 id="borrador-title">{t('newRequest.asideTitle')}</h2>
             <ol>
-              <li>Se guarda solo para ti y no se envía a la administración.</li>
-              <li>Aparece en «Mis solicitudes» con el estado Borrador.</li>
-              <li>Recibirá su referencia cuando la envíes.</li>
+              <li>{t('newRequest.aside1')}</li>
+              <li>{t('newRequest.aside2')}</li>
+              <li>{t('newRequest.aside3')}</li>
             </ol>
           </aside>
         </div>

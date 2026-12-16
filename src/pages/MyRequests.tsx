@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import Icon from '../components/Icon'
 import Reference from '../components/Reference'
@@ -9,11 +10,13 @@ import { requestService, type RequestView } from '../services/requestService'
 
 type LoadState = { status: 'loading' } | { status: 'error' } | { status: 'ready'; items: RequestView[] }
 
-const COLUMNS = ['Referencia', 'Asunto', 'Tipo', 'Estado', 'Fecha de envío', 'Última actualización'] as const
+const COLUMNS = ['reference', 'subject', 'type', 'status', 'submittedOn', 'updatedOn'] as const
 
 export default function MyRequests() {
-  useDocumentTitle('Mis solicitudes')
+  const { t, i18n } = useTranslation()
+  useDocumentTitle(t('myRequests.title'))
   const [state, setState] = useState<LoadState>({ status: 'loading' })
+  const col = (c: (typeof COLUMNS)[number]) => t(`myRequests.columns.${c}`)
 
   useEffect(() => {
     let active = true
@@ -30,27 +33,27 @@ export default function MyRequests() {
     <div className="container page">
       <header className="page-header page-header__row">
         <div>
-          <p className="eyebrow">Mis solicitudes</p>
-          <h1>Tus solicitudes</h1>
-          <p className="lead">Consulta el estado de cada solicitud y abre su detalle para ver toda la información.</p>
+          <p className="eyebrow">{t('myRequests.title')}</p>
+          <h1>{t('myRequests.heading')}</h1>
+          <p className="lead">{t('myRequests.lead')}</p>
         </div>
         <Link to="/requests/new" className="btn btn-primary">
           <Icon name="plus" />
-          Nueva solicitud
+          {t('myRequests.newRequest')}
         </Link>
       </header>
 
       {state.status === 'error' ? (
         <div className="notice notice--danger" role="alert">
           <Icon name="alert" />
-          <p>No hemos podido cargar tus solicitudes. Recarga la página o inténtalo de nuevo más tarde.</p>
+          <p>{t('myRequests.loadError')}</p>
         </div>
       ) : state.status === 'ready' && state.items.length === 0 ? (
         <div className="notice notice--neutral">
           <Icon name="list" />
           <div>
-            <p>Todavía no tienes solicitudes.</p>
-            <Link to="/requests/new">Prepara tu primera solicitud</Link>
+            <p>{t('myRequests.empty')}</p>
+            <Link to="/requests/new">{t('myRequests.emptyAction')}</Link>
           </div>
         </div>
       ) : (
@@ -58,14 +61,14 @@ export default function MyRequests() {
           <table className="data-table" aria-busy={state.status === 'loading'} aria-describedby="tabla-resumen">
             <caption id="tabla-resumen" className="visually-hidden">
               {state.status === 'ready'
-                ? `Tus solicitudes: ${state.items.length}. La más reciente primero.`
-                : 'Cargando tus solicitudes'}
+                ? t('myRequests.caption', { count: state.items.length })
+                : t('myRequests.captionLoading')}
             </caption>
             <thead>
               <tr>
                 {COLUMNS.map((c) => (
                   <th key={c} scope="col">
-                    {c}
+                    {col(c)}
                   </th>
                 ))}
               </tr>
@@ -75,7 +78,7 @@ export default function MyRequests() {
                 ? [0, 1, 2].map((row) => (
                     <tr key={row}>
                       {COLUMNS.map((c) => (
-                        <td key={c} data-label={c}>
+                        <td key={c} data-label={col(c)}>
                           <span className="skeleton" />
                         </td>
                       ))}
@@ -83,28 +86,30 @@ export default function MyRequests() {
                   ))
                 : state.items.map((r) => (
                     <tr key={r.id}>
-                      <td data-label="Referencia">
-                        {r.reference ? (
-<Reference value={r.reference} />
-                        ) : (
-                          <span className="muted">Sin asignar</span>
-                        )}
+                      <td data-label={col('reference')}>
+                        {r.reference ? <Reference value={r.reference} /> : <span className="muted">{t('common.unassigned')}</span>}
                       </td>
-                      <td data-label="Asunto" className="cell-subject">
+                      <td data-label={col('subject')} className="cell-subject">
                         <Link to={`/requests/${r.id}`} className="subject-link">
                           <bdi>{r.subject}</bdi>
-                          <span className="visually-hidden">, ver detalle</span>
+                          <span className="visually-hidden">{t('myRequests.viewDetail')}</span>
                         </Link>
                       </td>
-                      <td data-label="Tipo">{r.requestTypeName ?? <span className="muted">Sin tipo</span>}</td>
-                      <td data-label="Estado">
+                      <td data-label={col('type')}>
+                        {r.requestTypeName ? <bdi>{r.requestTypeName}</bdi> : <span className="muted">{t('common.noType')}</span>}
+                      </td>
+                      <td data-label={col('status')}>
                         <StatusBadge code={r.statusCode} />
                       </td>
-                      <td data-label="Fecha de envío" className="col-date">
-                        {r.submittedOn ? formatDate(r.submittedOn) : <span className="muted">Sin enviar</span>}
+                      <td data-label={col('submittedOn')} className="col-date">
+                        {r.submittedOn ? (
+                          formatDate(r.submittedOn, i18n.language)
+                        ) : (
+                          <span className="muted">{t('common.notSubmitted')}</span>
+                        )}
                       </td>
-                      <td data-label="Última actualización" className="col-date">
-                        {formatDate(r.lastStatusChangeOn, '—')}
+                      <td data-label={col('updatedOn')} className="col-date">
+                        {r.lastStatusChangeOn ? formatDate(r.lastStatusChangeOn, i18n.language) : t('common.empty')}
                       </td>
                     </tr>
                   ))}

@@ -1,0 +1,170 @@
+{
+  "common": {
+    "siteName": "CaseFlow",
+    "tagline": "Requests portal",
+    "required": "(required)",
+    "errorPrefix": "Error: ",
+    "notSubmitted": "Not submitted",
+    "unassigned": "Not yet assigned",
+    "noType": "No type",
+    "noDescription": "No description.",
+    "empty": "—"
+  },
+  "layout": {
+    "skipLink": "Skip to content",
+    "brandLabel": "CaseFlow, go to the home page",
+    "menu": "Menu",
+    "navLabel": "Main",
+    "footerDemo": "Local demo version: the data shown is simulated."
+  },
+  "nav": {
+    "home": "Home",
+    "newRequest": "New request",
+    "myRequests": "My requests"
+  },
+  "language": {
+    "label": "Language",
+    "names": {
+      "es-ES": "Español",
+      "en-GB": "English (UK)"
+    }
+  },
+  "status": {
+    "draft": { "label": "Draft", "hint": "You have not submitted it yet." },
+    "submitted": { "label": "Submitted", "hint": "We have received it and it is awaiting review." },
+    "inReview": { "label": "Under review", "hint": "Your request is being reviewed." },
+    "inProcess": { "label": "Being processed", "hint": "The team is working on your request." },
+    "moreInfo": { "label": "Waiting for your information", "hint": "We need you to provide additional information." },
+    "approved": { "label": "Approved", "hint": "Your request has been approved." },
+    "rejected": { "label": "Rejected", "hint": "Your request has not been approved." },
+    "closed": { "label": "Closed", "hint": "The case has been completed." },
+    "unknown": { "label": "Status unavailable", "hint": "We cannot show the status at the moment." }
+  },
+  "track": {
+    "label": "Request progress",
+    "sampleLabel": "Example progress",
+    "steps": {
+      "draft": "Draft",
+      "submitted": "Submitted",
+      "processing": "Being processed",
+      "resolved": "Decided"
+    },
+    "state": {
+      "done": "Completed",
+      "current": "Current step",
+      "todo": "Pending"
+    }
+  },
+  "home": {
+    "eyebrow": "Public portal",
+    "title": "All your requests in one place",
+    "lead": "Submit your request to the authorities and check its progress whenever you like, without having to visit in person.",
+    "login": "Sign in",
+    "loginMessage": "Signing in will be available in a future version. In the meantime, you can explore the portal with demo data.",
+    "prepare": "Start a request",
+    "sampleSubmitted": "Submitted",
+    "sampleUpdated": "Last updated",
+    "sampleCaption": "This is how you will follow each request: reference, status explained in plain words and key dates.",
+    "howTitle": "How it works",
+    "steps": {
+      "prepare": {
+        "title": "Prepare your request",
+        "text": "Choose the type of procedure, write the subject and describe what you need. You can save it as a draft and finish it later."
+      },
+      "submit": {
+        "title": "Submit it when it is ready",
+        "text": "When you submit it, you will receive a reference so you can identify it at any time."
+      },
+      "follow": {
+        "title": "Follow its progress",
+        "text": "Check “My requests” to see where it stands and whether we need anything else from you."
+      }
+    },
+    "legendTitle": "What each status means",
+    "legendText": "We use plain language so that you always know what is happening and whether you need to do anything.",
+    "demoNotice": "This is a demo version. The requests you see are fictitious and anything you save is lost when you reload the page."
+  },
+  "newRequest": {
+    "title": "New request",
+    "heading": "Prepare your request",
+    "lead": "Fill in the basic details and save it as a draft. You can review it before submitting it.",
+    "allRequired": "All fields are required.",
+    "summaryTitleOne": "Check the following field",
+    "summaryTitleOther": "Check the following fields",
+    "typeLabel": "Type of request",
+    "typeHint": "Choose the procedure you want to apply for.",
+    "typePlaceholder": "Select a type",
+    "typeLoading": "Loading types…",
+    "typeLoadError": "We could not load the request types. Reload the page to try again.",
+    "subjectLabel": "Subject",
+    "subjectHint": "A short title to help you recognise the request.",
+    "counter": "{{count}} of {{max}} characters",
+    "descriptionLabel": "Description",
+    "descriptionHint": "Explain what you need, where, and any details that will help us process it.",
+    "save": "Save draft",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "errors": {
+      "typeRequired": "Select the type of request.",
+      "subjectRequired": "Enter the subject of your request.",
+      "subjectTooLong": "The subject must be {{max}} characters or fewer. It currently has {{count}}.",
+      "descriptionRequired": "Describe your request so that we can process it.",
+      "saveFailed": "We could not save the draft. Check the details and try again."
+    },
+    "savedTitle": "Draft saved.",
+    "savedText": "“{{subject}}” is in “My requests” with the status Draft. It has not been submitted yet.",
+    "viewDraft": "View the draft",
+    "another": "Prepare another request",
+    "asideTitle": "What is a draft?",
+    "aside1": "It is saved only for you and is not sent to the authorities.",
+    "aside2": "It appears in “My requests” with the status Draft.",
+    "aside3": "It will receive its reference when you submit it."
+  },
+  "myRequests": {
+    "title": "My requests",
+    "heading": "Your requests",
+    "lead": "Check the status of each request and open it to see all the details.",
+    "newRequest": "New request",
+    "loadError": "We could not load your requests. Reload the page or try again later.",
+    "empty": "You do not have any requests yet.",
+    "emptyAction": "Prepare your first request",
+    "captionLoading": "Loading your requests",
+    "caption": "Your requests: {{count}}. Most recent first.",
+    "viewDetail": ", view details",
+    "columns": {
+      "reference": "Reference",
+      "subject": "Subject",
+      "type": "Type",
+      "status": "Status",
+      "submittedOn": "Date submitted",
+      "updatedOn": "Last updated"
+    }
+  },
+  "detail": {
+    "title": "Request details",
+    "titleWithReference": "Request {{reference}}",
+    "titleDraft": "Draft request",
+    "back": "Back to My requests",
+    "loading": "Loading the request",
+    "notFoundTitle": "Request not available",
+    "notFoundBefore": "We could not find this request among yours. Check the link or go back to",
+    "notFoundLink": "My requests",
+    "loadError": "We could not load the request. Please try again later.",
+    "referenceLabel": "Reference",
+    "draftNoReference": "Draft without a reference",
+    "statusHeading": "Status: {{status}}.",
+    "description": "Description",
+    "data": "Request details",
+    "reference": "Reference",
+    "referencePending": "Assigned when you submit it",
+    "type": "Type of request",
+    "submittedOn": "Date submitted",
+    "notSubmittedYet": "Not submitted yet",
+    "updatedOn": "Last updated"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This address does not exist.",
+    "back": "Go back to the home page"
+  }
+}
