@@ -1,0 +1,1981 @@
+{
+  "url": "http://127.0.0.1:5173",
+  "runAt": "2026-12-16T18:57:31.876Z",
+  "verification": {
+    "profile": "standard",
+    "representativeLocaleIds": {
+      "ltr": "en",
+      "rtl": "pseudo-rtl"
+    },
+    "localeSmokeCount": 2,
+    "componentCaseCount": 104,
+    "componentGroupCount": 20,
+    "maxConcurrency": 3,
+    "transitionCaseCount": 2,
+    "manualReview": [
+      {
+        "localeId": "es",
+        "locale": "es-ES",
+        "componentId": "request-reference",
+        "component": "Referencia de solicitud",
+        "route": "/requests",
+        "states": [
+          "default"
+        ],
+        "viewports": [
+          "desktop-tall",
+          "narrow-tall"
+        ],
+        "review": "Verify translated labels and values, text expansion, formatting, visual clipping, and usability in the listed states and viewports."
+      }
+    ],
+    "reviewFindings": [
+      {
+        "caseId": "site-header--default--desktop--en",
+        "rule": "rendered-semantic-review",
+        "severity": "review",
+        "message": "Comprobar que marca, navegación y selector de idioma se reordenan en espejo en RTL sin solaparse.",
+        "selector": ".site-header"
+      },
+      {
+        "caseId": "site-header--default--desktop--pseudo-rtl",
+        "rule": "rendered-semantic-review",
+        "severity": "review",
+        "message": "Comprobar que marca, navegación y selector de idioma se reordenan en espejo en RTL sin solaparse.",
+        "selector": ".site-header"
+      },
+      {
+        "caseId": "site-header--default--narrow--en",
+        "rule": "rendered-semantic-review",
+        "severity": "review",
+        "message": "Comprobar que marca, navegación y selector de idioma se reordenan en espejo en RTL sin solaparse.",
+        "selector": ".site-header"
+      },
+      {
+        "caseId": "site-header--default--narrow--pseudo-rtl",
+        "rule": "rendered-semantic-review",
+        "severity": "review",
+        "message": "Comprobar que marca, navegación y selector de idioma se reordenan en espejo en RTL sin solaparse.",
+        "selector": ".site-header"
+      },
+      {
+        "caseId": "requests-table--default--desktop-tall--en",
+        "rule": "rendered-semantic-review",
+        "severity": "review",
+        "message": "Comprobar que el orden de columnas y las filas apiladas en móvil se reflejan en RTL.",
+        "selector": "table"
+      },
+      {
+        "caseId": "requests-table--default--desktop-tall--pseudo-rtl",
+        "rule": "rendered-semantic-review",
+        "severity": "review",
+        "message": "Comprobar que el orden de columnas y las filas apiladas en móvil se reflejan en RTL.",
+        "selector": "table"
+      },
+      {
+        "caseId": "requests-table--default--narrow-tall--en",
+        "rule": "rendered-semantic-review",
+        "severity": "review",
+        "message": "Comprobar que el orden de columnas y las filas apiladas en móvil se reflejan en RTL.",
+        "selector": "table"
+      },
+      {
+        "caseId": "requests-table--default--narrow-tall--pseudo-rtl",
+        "rule": "rendered-semantic-review",
+        "severity": "review",
+        "message": "Comprobar que el orden de columnas y las filas apiladas en móvil se reflejan en RTL.",
+        "selector": "table"
+      },
+      {
+        "caseId": "request-detail--heading--desktop-tall--en",
+        "rule": "rendered-semantic-review",
+        "severity": "review",
+        "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+        "selector": "main"
+      },
+      {
+        "caseId": "request-detail--status-track--desktop-tall--en",
+        "rule": "rendered-semantic-review",
+        "severity": "review",
+        "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+        "selector": "main"
+      },
+      {
+        "caseId": "request-detail--description--desktop-tall--en",
+        "rule": "rendered-semantic-review",
+        "severity": "review",
+        "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+        "selector": "main"
+      },
+      {
+        "caseId": "request-detail--facts--desktop-tall--en",
+        "rule": "rendered-semantic-review",
+        "severity": "review",
+        "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+        "selector": "main"
+      },
+      {
+        "caseId": "request-detail--heading--desktop-tall--pseudo-rtl",
+        "rule": "rendered-semantic-review",
+        "severity": "review",
+        "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+        "selector": "main"
+      },
+      {
+        "caseId": "request-detail--status-track--desktop-tall--pseudo-rtl",
+        "rule": "rendered-semantic-review",
+        "severity": "review",
+        "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+        "selector": "main"
+      },
+      {
+        "caseId": "request-detail--description--desktop-tall--pseudo-rtl",
+        "rule": "rendered-semantic-review",
+        "severity": "review",
+        "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+        "selector": "main"
+      },
+      {
+        "caseId": "request-detail--facts--desktop-tall--pseudo-rtl",
+        "rule": "rendered-semantic-review",
+        "severity": "review",
+        "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+        "selector": "main"
+      },
+      {
+        "caseId": "request-detail--heading--narrow-tall--en",
+        "rule": "rendered-semantic-review",
+        "severity": "review",
+        "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+        "selector": "main"
+      },
+      {
+        "caseId": "request-detail--status-track--narrow-tall--en",
+        "rule": "rendered-semantic-review",
+        "severity": "review",
+        "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+        "selector": "main"
+      },
+      {
+        "caseId": "request-detail--description--narrow-tall--en",
+        "rule": "rendered-semantic-review",
+        "severity": "review",
+        "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+        "selector": "main"
+      },
+      {
+        "caseId": "request-detail--facts--narrow-tall--en",
+        "rule": "rendered-semantic-review",
+        "severity": "review",
+        "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+        "selector": "main"
+      },
+      {
+        "caseId": "request-detail--heading--narrow-tall--pseudo-rtl",
+        "rule": "rendered-semantic-review",
+        "severity": "review",
+        "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+        "selector": "main"
+      },
+      {
+        "caseId": "request-detail--status-track--narrow-tall--pseudo-rtl",
+        "rule": "rendered-semantic-review",
+        "severity": "review",
+        "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+        "selector": "main"
+      },
+      {
+        "caseId": "request-detail--description--narrow-tall--pseudo-rtl",
+        "rule": "rendered-semantic-review",
+        "severity": "review",
+        "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+        "selector": "main"
+      },
+      {
+        "caseId": "request-detail--facts--narrow-tall--pseudo-rtl",
+        "rule": "rendered-semantic-review",
+        "severity": "review",
+        "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+        "selector": "main"
+      }
+    ],
+    "evidence": {
+      "schemaVersion": 1,
+      "inputFingerprint": "606c7760a52253544111005076b783e7dfa6d0e656e2c5cefef1ecd7394077f2",
+      "inputFingerprintWithoutAvailability": "0690135ecd29256a55f903b8cf4b538ee7cb2ea5c1589da03abaf3db8965e2e2",
+      "specFingerprint": "1b799bde4c4fdfa8127ab6eb391f4d77b362fc75dfe5154e1eb8176cd12d76bd"
+    }
+  },
+  "summary": {
+    "cases": 108,
+    "passed": 84,
+    "review": 24,
+    "failed": 0,
+    "errors": 0,
+    "reviewFindings": 24
+  },
+  "findings": [
+    {
+      "caseId": "site-header--default--desktop--en",
+      "rule": "rendered-semantic-review",
+      "severity": "review",
+      "message": "Comprobar que marca, navegación y selector de idioma se reordenan en espejo en RTL sin solaparse.",
+      "selector": ".site-header"
+    },
+    {
+      "caseId": "site-header--default--desktop--pseudo-rtl",
+      "rule": "rendered-semantic-review",
+      "severity": "review",
+      "message": "Comprobar que marca, navegación y selector de idioma se reordenan en espejo en RTL sin solaparse.",
+      "selector": ".site-header"
+    },
+    {
+      "caseId": "site-header--default--narrow--en",
+      "rule": "rendered-semantic-review",
+      "severity": "review",
+      "message": "Comprobar que marca, navegación y selector de idioma se reordenan en espejo en RTL sin solaparse.",
+      "selector": ".site-header"
+    },
+    {
+      "caseId": "site-header--default--narrow--pseudo-rtl",
+      "rule": "rendered-semantic-review",
+      "severity": "review",
+      "message": "Comprobar que marca, navegación y selector de idioma se reordenan en espejo en RTL sin solaparse.",
+      "selector": ".site-header"
+    },
+    {
+      "caseId": "requests-table--default--desktop-tall--en",
+      "rule": "rendered-semantic-review",
+      "severity": "review",
+      "message": "Comprobar que el orden de columnas y las filas apiladas en móvil se reflejan en RTL.",
+      "selector": "table"
+    },
+    {
+      "caseId": "requests-table--default--desktop-tall--pseudo-rtl",
+      "rule": "rendered-semantic-review",
+      "severity": "review",
+      "message": "Comprobar que el orden de columnas y las filas apiladas en móvil se reflejan en RTL.",
+      "selector": "table"
+    },
+    {
+      "caseId": "requests-table--default--narrow-tall--en",
+      "rule": "rendered-semantic-review",
+      "severity": "review",
+      "message": "Comprobar que el orden de columnas y las filas apiladas en móvil se reflejan en RTL.",
+      "selector": "table"
+    },
+    {
+      "caseId": "requests-table--default--narrow-tall--pseudo-rtl",
+      "rule": "rendered-semantic-review",
+      "severity": "review",
+      "message": "Comprobar que el orden de columnas y las filas apiladas en móvil se reflejan en RTL.",
+      "selector": "table"
+    },
+    {
+      "caseId": "request-detail--heading--desktop-tall--en",
+      "rule": "rendered-semantic-review",
+      "severity": "review",
+      "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+      "selector": "main"
+    },
+    {
+      "caseId": "request-detail--status-track--desktop-tall--en",
+      "rule": "rendered-semantic-review",
+      "severity": "review",
+      "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+      "selector": "main"
+    },
+    {
+      "caseId": "request-detail--description--desktop-tall--en",
+      "rule": "rendered-semantic-review",
+      "severity": "review",
+      "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+      "selector": "main"
+    },
+    {
+      "caseId": "request-detail--facts--desktop-tall--en",
+      "rule": "rendered-semantic-review",
+      "severity": "review",
+      "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+      "selector": "main"
+    },
+    {
+      "caseId": "request-detail--heading--desktop-tall--pseudo-rtl",
+      "rule": "rendered-semantic-review",
+      "severity": "review",
+      "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+      "selector": "main"
+    },
+    {
+      "caseId": "request-detail--status-track--desktop-tall--pseudo-rtl",
+      "rule": "rendered-semantic-review",
+      "severity": "review",
+      "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+      "selector": "main"
+    },
+    {
+      "caseId": "request-detail--description--desktop-tall--pseudo-rtl",
+      "rule": "rendered-semantic-review",
+      "severity": "review",
+      "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+      "selector": "main"
+    },
+    {
+      "caseId": "request-detail--facts--desktop-tall--pseudo-rtl",
+      "rule": "rendered-semantic-review",
+      "severity": "review",
+      "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+      "selector": "main"
+    },
+    {
+      "caseId": "request-detail--heading--narrow-tall--en",
+      "rule": "rendered-semantic-review",
+      "severity": "review",
+      "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+      "selector": "main"
+    },
+    {
+      "caseId": "request-detail--status-track--narrow-tall--en",
+      "rule": "rendered-semantic-review",
+      "severity": "review",
+      "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+      "selector": "main"
+    },
+    {
+      "caseId": "request-detail--description--narrow-tall--en",
+      "rule": "rendered-semantic-review",
+      "severity": "review",
+      "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+      "selector": "main"
+    },
+    {
+      "caseId": "request-detail--facts--narrow-tall--en",
+      "rule": "rendered-semantic-review",
+      "severity": "review",
+      "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+      "selector": "main"
+    },
+    {
+      "caseId": "request-detail--heading--narrow-tall--pseudo-rtl",
+      "rule": "rendered-semantic-review",
+      "severity": "review",
+      "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+      "selector": "main"
+    },
+    {
+      "caseId": "request-detail--status-track--narrow-tall--pseudo-rtl",
+      "rule": "rendered-semantic-review",
+      "severity": "review",
+      "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+      "selector": "main"
+    },
+    {
+      "caseId": "request-detail--description--narrow-tall--pseudo-rtl",
+      "rule": "rendered-semantic-review",
+      "severity": "review",
+      "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+      "selector": "main"
+    },
+    {
+      "caseId": "request-detail--facts--narrow-tall--pseudo-rtl",
+      "rule": "rendered-semantic-review",
+      "severity": "review",
+      "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+      "selector": "main"
+    }
+  ],
+  "results": [
+    {
+      "id": "locale-smoke--desktop--es",
+      "type": "locale-smoke",
+      "route": "/",
+      "viewport": "desktop",
+      "locale": "es-ES",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "locale-smoke--desktop--en",
+      "type": "locale-smoke",
+      "route": "/",
+      "viewport": "desktop",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "site-header--default--desktop--en",
+      "type": "component-state",
+      "component": "Cabecera, navegación y selector de idioma",
+      "classification": "direction-aware",
+      "state": "default",
+      "viewport": "desktop",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "review",
+      "screenshot": "C:\\repo\\caseflow-portal\\docs\\bidirectional-evidence\\a93d4cae-84f8-4598-9607-636893e6b647\\site-header--default--desktop--en.png",
+      "findings": [
+        {
+          "caseId": "site-header--default--desktop--en",
+          "rule": "rendered-semantic-review",
+          "severity": "review",
+          "message": "Comprobar que marca, navegación y selector de idioma se reordenan en espejo en RTL sin solaparse.",
+          "selector": ".site-header"
+        }
+      ]
+    },
+    {
+      "id": "home-first-fold--hero--desktop--en",
+      "type": "component-state",
+      "component": "Inicio: primera pantalla",
+      "classification": "direction-aware",
+      "state": "hero",
+      "viewport": "desktop",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "site-header--default--desktop--pseudo-rtl",
+      "type": "component-state",
+      "component": "Cabecera, navegación y selector de idioma",
+      "classification": "direction-aware",
+      "state": "default",
+      "viewport": "desktop",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "review",
+      "screenshot": "C:\\repo\\caseflow-portal\\docs\\bidirectional-evidence\\a93d4cae-84f8-4598-9607-636893e6b647\\site-header--default--desktop--pseudo-rtl.png",
+      "findings": [
+        {
+          "caseId": "site-header--default--desktop--pseudo-rtl",
+          "rule": "rendered-semantic-review",
+          "severity": "review",
+          "message": "Comprobar que marca, navegación y selector de idioma se reordenan en espejo en RTL sin solaparse.",
+          "selector": ".site-header"
+        }
+      ]
+    },
+    {
+      "id": "home-first-fold--hero--desktop--pseudo-rtl",
+      "type": "component-state",
+      "component": "Inicio: primera pantalla",
+      "classification": "direction-aware",
+      "state": "hero",
+      "viewport": "desktop",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "site-header--default--narrow--en",
+      "type": "component-state",
+      "component": "Cabecera, navegación y selector de idioma",
+      "classification": "direction-aware",
+      "state": "default",
+      "viewport": "narrow",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "review",
+      "screenshot": "C:\\repo\\caseflow-portal\\docs\\bidirectional-evidence\\a93d4cae-84f8-4598-9607-636893e6b647\\site-header--default--narrow--en.png",
+      "findings": [
+        {
+          "caseId": "site-header--default--narrow--en",
+          "rule": "rendered-semantic-review",
+          "severity": "review",
+          "message": "Comprobar que marca, navegación y selector de idioma se reordenan en espejo en RTL sin solaparse.",
+          "selector": ".site-header"
+        }
+      ]
+    },
+    {
+      "id": "mobile-menu--open--narrow--en",
+      "type": "component-state",
+      "component": "Menú móvil desplegado",
+      "classification": "direction-aware",
+      "state": "open",
+      "viewport": "narrow",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "home-first-fold--hero--narrow--en",
+      "type": "component-state",
+      "component": "Inicio: primera pantalla",
+      "classification": "direction-aware",
+      "state": "hero",
+      "viewport": "narrow",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "site-header--default--narrow--pseudo-rtl",
+      "type": "component-state",
+      "component": "Cabecera, navegación y selector de idioma",
+      "classification": "direction-aware",
+      "state": "default",
+      "viewport": "narrow",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "review",
+      "screenshot": "C:\\repo\\caseflow-portal\\docs\\bidirectional-evidence\\a93d4cae-84f8-4598-9607-636893e6b647\\site-header--default--narrow--pseudo-rtl.png",
+      "findings": [
+        {
+          "caseId": "site-header--default--narrow--pseudo-rtl",
+          "rule": "rendered-semantic-review",
+          "severity": "review",
+          "message": "Comprobar que marca, navegación y selector de idioma se reordenan en espejo en RTL sin solaparse.",
+          "selector": ".site-header"
+        }
+      ]
+    },
+    {
+      "id": "mobile-menu--open--narrow--pseudo-rtl",
+      "type": "component-state",
+      "component": "Menú móvil desplegado",
+      "classification": "direction-aware",
+      "state": "open",
+      "viewport": "narrow",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "home-first-fold--hero--narrow--pseudo-rtl",
+      "type": "component-state",
+      "component": "Inicio: primera pantalla",
+      "classification": "direction-aware",
+      "state": "hero",
+      "viewport": "narrow",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "home--login-message--desktop-tall--en",
+      "type": "component-state",
+      "component": "Inicio: portada, pasos y leyenda de estados",
+      "classification": "direction-aware",
+      "state": "login-message",
+      "viewport": "desktop-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "home--how-it-works--desktop-tall--en",
+      "type": "component-state",
+      "component": "Inicio: portada, pasos y leyenda de estados",
+      "classification": "direction-aware",
+      "state": "how-it-works",
+      "viewport": "desktop-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "home--status-legend--desktop-tall--en",
+      "type": "component-state",
+      "component": "Inicio: portada, pasos y leyenda de estados",
+      "classification": "direction-aware",
+      "state": "status-legend",
+      "viewport": "desktop-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "site-footer--default--desktop-tall--en",
+      "type": "component-state",
+      "component": "Pie de página",
+      "classification": "direction-neutral",
+      "state": "default",
+      "viewport": "desktop-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "home--login-message--desktop-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Inicio: portada, pasos y leyenda de estados",
+      "classification": "direction-aware",
+      "state": "login-message",
+      "viewport": "desktop-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "home--how-it-works--desktop-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Inicio: portada, pasos y leyenda de estados",
+      "classification": "direction-aware",
+      "state": "how-it-works",
+      "viewport": "desktop-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "home--status-legend--desktop-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Inicio: portada, pasos y leyenda de estados",
+      "classification": "direction-aware",
+      "state": "status-legend",
+      "viewport": "desktop-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "site-footer--default--desktop-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Pie de página",
+      "classification": "direction-neutral",
+      "state": "default",
+      "viewport": "desktop-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "home--login-message--narrow-tall--en",
+      "type": "component-state",
+      "component": "Inicio: portada, pasos y leyenda de estados",
+      "classification": "direction-aware",
+      "state": "login-message",
+      "viewport": "narrow-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "home--how-it-works--narrow-tall--en",
+      "type": "component-state",
+      "component": "Inicio: portada, pasos y leyenda de estados",
+      "classification": "direction-aware",
+      "state": "how-it-works",
+      "viewport": "narrow-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "home--status-legend--narrow-tall--en",
+      "type": "component-state",
+      "component": "Inicio: portada, pasos y leyenda de estados",
+      "classification": "direction-aware",
+      "state": "status-legend",
+      "viewport": "narrow-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "home--login-message--narrow-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Inicio: portada, pasos y leyenda de estados",
+      "classification": "direction-aware",
+      "state": "login-message",
+      "viewport": "narrow-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "home--how-it-works--narrow-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Inicio: portada, pasos y leyenda de estados",
+      "classification": "direction-aware",
+      "state": "how-it-works",
+      "viewport": "narrow-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "home--status-legend--narrow-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Inicio: portada, pasos y leyenda de estados",
+      "classification": "direction-aware",
+      "state": "status-legend",
+      "viewport": "narrow-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--type-select--desktop-tall--en",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "type-select",
+      "viewport": "desktop-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--invalid-summary--desktop-tall--en",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "invalid-summary",
+      "viewport": "desktop-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--invalid-subject--desktop-tall--en",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "invalid-subject",
+      "viewport": "desktop-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--invalid-description--desktop-tall--en",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "invalid-description",
+      "viewport": "desktop-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--asunto-empty--desktop-tall--en",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "asunto-empty",
+      "viewport": "desktop-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--asunto-rtl-valued--desktop-tall--en",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "asunto-rtl-valued",
+      "viewport": "desktop-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--asunto-ltr-valued--desktop-tall--en",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "asunto-ltr-valued",
+      "viewport": "desktop-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--asunto-clear-after-rtl--desktop-tall--en",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "asunto-clear-after-rtl",
+      "viewport": "desktop-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--asunto-clear-after-ltr--desktop-tall--en",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "asunto-clear-after-ltr",
+      "viewport": "desktop-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--descripcion-empty--desktop-tall--en",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "descripcion-empty",
+      "viewport": "desktop-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--descripcion-rtl-valued--desktop-tall--en",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "descripcion-rtl-valued",
+      "viewport": "desktop-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--descripcion-ltr-valued--desktop-tall--en",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "descripcion-ltr-valued",
+      "viewport": "desktop-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--descripcion-clear-after-rtl--desktop-tall--en",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "descripcion-clear-after-rtl",
+      "viewport": "desktop-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--descripcion-clear-after-ltr--desktop-tall--en",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "descripcion-clear-after-ltr",
+      "viewport": "desktop-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--type-select--desktop-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "type-select",
+      "viewport": "desktop-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--invalid-summary--desktop-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "invalid-summary",
+      "viewport": "desktop-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--invalid-subject--desktop-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "invalid-subject",
+      "viewport": "desktop-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--invalid-description--desktop-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "invalid-description",
+      "viewport": "desktop-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--asunto-empty--desktop-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "asunto-empty",
+      "viewport": "desktop-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--asunto-rtl-valued--desktop-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "asunto-rtl-valued",
+      "viewport": "desktop-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--asunto-ltr-valued--desktop-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "asunto-ltr-valued",
+      "viewport": "desktop-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--asunto-clear-after-rtl--desktop-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "asunto-clear-after-rtl",
+      "viewport": "desktop-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--asunto-clear-after-ltr--desktop-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "asunto-clear-after-ltr",
+      "viewport": "desktop-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--descripcion-empty--desktop-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "descripcion-empty",
+      "viewport": "desktop-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--descripcion-rtl-valued--desktop-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "descripcion-rtl-valued",
+      "viewport": "desktop-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--descripcion-ltr-valued--desktop-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "descripcion-ltr-valued",
+      "viewport": "desktop-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--descripcion-clear-after-rtl--desktop-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "descripcion-clear-after-rtl",
+      "viewport": "desktop-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--descripcion-clear-after-ltr--desktop-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "descripcion-clear-after-ltr",
+      "viewport": "desktop-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--type-select--narrow-tall--en",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "type-select",
+      "viewport": "narrow-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--invalid-summary--narrow-tall--en",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "invalid-summary",
+      "viewport": "narrow-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--invalid-subject--narrow-tall--en",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "invalid-subject",
+      "viewport": "narrow-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--invalid-description--narrow-tall--en",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "invalid-description",
+      "viewport": "narrow-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--asunto-empty--narrow-tall--en",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "asunto-empty",
+      "viewport": "narrow-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--asunto-rtl-valued--narrow-tall--en",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "asunto-rtl-valued",
+      "viewport": "narrow-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--asunto-ltr-valued--narrow-tall--en",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "asunto-ltr-valued",
+      "viewport": "narrow-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--asunto-clear-after-rtl--narrow-tall--en",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "asunto-clear-after-rtl",
+      "viewport": "narrow-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--asunto-clear-after-ltr--narrow-tall--en",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "asunto-clear-after-ltr",
+      "viewport": "narrow-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--descripcion-empty--narrow-tall--en",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "descripcion-empty",
+      "viewport": "narrow-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--descripcion-rtl-valued--narrow-tall--en",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "descripcion-rtl-valued",
+      "viewport": "narrow-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--descripcion-ltr-valued--narrow-tall--en",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "descripcion-ltr-valued",
+      "viewport": "narrow-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--descripcion-clear-after-rtl--narrow-tall--en",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "descripcion-clear-after-rtl",
+      "viewport": "narrow-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--descripcion-clear-after-ltr--narrow-tall--en",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "descripcion-clear-after-ltr",
+      "viewport": "narrow-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--type-select--narrow-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "type-select",
+      "viewport": "narrow-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--invalid-summary--narrow-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "invalid-summary",
+      "viewport": "narrow-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--invalid-subject--narrow-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "invalid-subject",
+      "viewport": "narrow-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--invalid-description--narrow-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "invalid-description",
+      "viewport": "narrow-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--asunto-empty--narrow-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "asunto-empty",
+      "viewport": "narrow-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--asunto-rtl-valued--narrow-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "asunto-rtl-valued",
+      "viewport": "narrow-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--asunto-ltr-valued--narrow-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "asunto-ltr-valued",
+      "viewport": "narrow-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--asunto-clear-after-rtl--narrow-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "asunto-clear-after-rtl",
+      "viewport": "narrow-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--asunto-clear-after-ltr--narrow-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "asunto-clear-after-ltr",
+      "viewport": "narrow-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--descripcion-empty--narrow-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "descripcion-empty",
+      "viewport": "narrow-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--descripcion-rtl-valued--narrow-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "descripcion-rtl-valued",
+      "viewport": "narrow-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--descripcion-ltr-valued--narrow-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "descripcion-ltr-valued",
+      "viewport": "narrow-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--descripcion-clear-after-rtl--narrow-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "descripcion-clear-after-rtl",
+      "viewport": "narrow-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "new-request-form--descripcion-clear-after-ltr--narrow-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Formulario de nueva solicitud",
+      "classification": "direction-aware",
+      "state": "descripcion-clear-after-ltr",
+      "viewport": "narrow-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "requests-table--default--desktop-tall--en",
+      "type": "component-state",
+      "component": "Tabla de mis solicitudes",
+      "classification": "direction-aware",
+      "state": "default",
+      "viewport": "desktop-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "review",
+      "screenshot": "C:\\repo\\caseflow-portal\\docs\\bidirectional-evidence\\a93d4cae-84f8-4598-9607-636893e6b647\\requests-table--default--desktop-tall--en.png",
+      "findings": [
+        {
+          "caseId": "requests-table--default--desktop-tall--en",
+          "rule": "rendered-semantic-review",
+          "severity": "review",
+          "message": "Comprobar que el orden de columnas y las filas apiladas en móvil se reflejan en RTL.",
+          "selector": "table"
+        }
+      ]
+    },
+    {
+      "id": "request-reference--default--desktop-tall--en",
+      "type": "component-state",
+      "component": "Referencia de solicitud",
+      "classification": "direction-fixed",
+      "state": "default",
+      "viewport": "desktop-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "requests-table--default--desktop-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Tabla de mis solicitudes",
+      "classification": "direction-aware",
+      "state": "default",
+      "viewport": "desktop-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "review",
+      "screenshot": "C:\\repo\\caseflow-portal\\docs\\bidirectional-evidence\\a93d4cae-84f8-4598-9607-636893e6b647\\requests-table--default--desktop-tall--pseudo-rtl.png",
+      "findings": [
+        {
+          "caseId": "requests-table--default--desktop-tall--pseudo-rtl",
+          "rule": "rendered-semantic-review",
+          "severity": "review",
+          "message": "Comprobar que el orden de columnas y las filas apiladas en móvil se reflejan en RTL.",
+          "selector": "table"
+        }
+      ]
+    },
+    {
+      "id": "request-reference--default--desktop-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Referencia de solicitud",
+      "classification": "direction-fixed",
+      "state": "default",
+      "viewport": "desktop-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "requests-table--default--narrow-tall--en",
+      "type": "component-state",
+      "component": "Tabla de mis solicitudes",
+      "classification": "direction-aware",
+      "state": "default",
+      "viewport": "narrow-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "review",
+      "screenshot": "C:\\repo\\caseflow-portal\\docs\\bidirectional-evidence\\a93d4cae-84f8-4598-9607-636893e6b647\\requests-table--default--narrow-tall--en.png",
+      "findings": [
+        {
+          "caseId": "requests-table--default--narrow-tall--en",
+          "rule": "rendered-semantic-review",
+          "severity": "review",
+          "message": "Comprobar que el orden de columnas y las filas apiladas en móvil se reflejan en RTL.",
+          "selector": "table"
+        }
+      ]
+    },
+    {
+      "id": "request-reference--default--narrow-tall--en",
+      "type": "component-state",
+      "component": "Referencia de solicitud",
+      "classification": "direction-fixed",
+      "state": "default",
+      "viewport": "narrow-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "requests-table--default--narrow-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Tabla de mis solicitudes",
+      "classification": "direction-aware",
+      "state": "default",
+      "viewport": "narrow-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "review",
+      "screenshot": "C:\\repo\\caseflow-portal\\docs\\bidirectional-evidence\\a93d4cae-84f8-4598-9607-636893e6b647\\requests-table--default--narrow-tall--pseudo-rtl.png",
+      "findings": [
+        {
+          "caseId": "requests-table--default--narrow-tall--pseudo-rtl",
+          "rule": "rendered-semantic-review",
+          "severity": "review",
+          "message": "Comprobar que el orden de columnas y las filas apiladas en móvil se reflejan en RTL.",
+          "selector": "table"
+        }
+      ]
+    },
+    {
+      "id": "request-reference--default--narrow-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Referencia de solicitud",
+      "classification": "direction-fixed",
+      "state": "default",
+      "viewport": "narrow-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "request-detail--heading--desktop-tall--en",
+      "type": "component-state",
+      "component": "Detalle de solicitud con estado y seguimiento",
+      "classification": "direction-aware",
+      "state": "heading",
+      "viewport": "desktop-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "review",
+      "screenshot": "C:\\repo\\caseflow-portal\\docs\\bidirectional-evidence\\a93d4cae-84f8-4598-9607-636893e6b647\\request-detail--heading--desktop-tall--en.png",
+      "findings": [
+        {
+          "caseId": "request-detail--heading--desktop-tall--en",
+          "rule": "rendered-semantic-review",
+          "severity": "review",
+          "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+          "selector": "main"
+        }
+      ]
+    },
+    {
+      "id": "request-detail--status-track--desktop-tall--en",
+      "type": "component-state",
+      "component": "Detalle de solicitud con estado y seguimiento",
+      "classification": "direction-aware",
+      "state": "status-track",
+      "viewport": "desktop-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "review",
+      "screenshot": "C:\\repo\\caseflow-portal\\docs\\bidirectional-evidence\\a93d4cae-84f8-4598-9607-636893e6b647\\request-detail--status-track--desktop-tall--en.png",
+      "findings": [
+        {
+          "caseId": "request-detail--status-track--desktop-tall--en",
+          "rule": "rendered-semantic-review",
+          "severity": "review",
+          "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+          "selector": "main"
+        }
+      ]
+    },
+    {
+      "id": "request-detail--description--desktop-tall--en",
+      "type": "component-state",
+      "component": "Detalle de solicitud con estado y seguimiento",
+      "classification": "direction-aware",
+      "state": "description",
+      "viewport": "desktop-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "review",
+      "screenshot": "C:\\repo\\caseflow-portal\\docs\\bidirectional-evidence\\a93d4cae-84f8-4598-9607-636893e6b647\\request-detail--description--desktop-tall--en.png",
+      "findings": [
+        {
+          "caseId": "request-detail--description--desktop-tall--en",
+          "rule": "rendered-semantic-review",
+          "severity": "review",
+          "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+          "selector": "main"
+        }
+      ]
+    },
+    {
+      "id": "request-detail--facts--desktop-tall--en",
+      "type": "component-state",
+      "component": "Detalle de solicitud con estado y seguimiento",
+      "classification": "direction-aware",
+      "state": "facts",
+      "viewport": "desktop-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "review",
+      "screenshot": "C:\\repo\\caseflow-portal\\docs\\bidirectional-evidence\\a93d4cae-84f8-4598-9607-636893e6b647\\request-detail--facts--desktop-tall--en.png",
+      "findings": [
+        {
+          "caseId": "request-detail--facts--desktop-tall--en",
+          "rule": "rendered-semantic-review",
+          "severity": "review",
+          "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+          "selector": "main"
+        }
+      ]
+    },
+    {
+      "id": "request-detail--heading--desktop-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Detalle de solicitud con estado y seguimiento",
+      "classification": "direction-aware",
+      "state": "heading",
+      "viewport": "desktop-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "review",
+      "screenshot": "C:\\repo\\caseflow-portal\\docs\\bidirectional-evidence\\a93d4cae-84f8-4598-9607-636893e6b647\\request-detail--heading--desktop-tall--pseudo-rtl.png",
+      "findings": [
+        {
+          "caseId": "request-detail--heading--desktop-tall--pseudo-rtl",
+          "rule": "rendered-semantic-review",
+          "severity": "review",
+          "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+          "selector": "main"
+        }
+      ]
+    },
+    {
+      "id": "request-detail--status-track--desktop-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Detalle de solicitud con estado y seguimiento",
+      "classification": "direction-aware",
+      "state": "status-track",
+      "viewport": "desktop-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "review",
+      "screenshot": "C:\\repo\\caseflow-portal\\docs\\bidirectional-evidence\\a93d4cae-84f8-4598-9607-636893e6b647\\request-detail--status-track--desktop-tall--pseudo-rtl.png",
+      "findings": [
+        {
+          "caseId": "request-detail--status-track--desktop-tall--pseudo-rtl",
+          "rule": "rendered-semantic-review",
+          "severity": "review",
+          "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+          "selector": "main"
+        }
+      ]
+    },
+    {
+      "id": "request-detail--description--desktop-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Detalle de solicitud con estado y seguimiento",
+      "classification": "direction-aware",
+      "state": "description",
+      "viewport": "desktop-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "review",
+      "screenshot": "C:\\repo\\caseflow-portal\\docs\\bidirectional-evidence\\a93d4cae-84f8-4598-9607-636893e6b647\\request-detail--description--desktop-tall--pseudo-rtl.png",
+      "findings": [
+        {
+          "caseId": "request-detail--description--desktop-tall--pseudo-rtl",
+          "rule": "rendered-semantic-review",
+          "severity": "review",
+          "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+          "selector": "main"
+        }
+      ]
+    },
+    {
+      "id": "request-detail--facts--desktop-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Detalle de solicitud con estado y seguimiento",
+      "classification": "direction-aware",
+      "state": "facts",
+      "viewport": "desktop-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "review",
+      "screenshot": "C:\\repo\\caseflow-portal\\docs\\bidirectional-evidence\\a93d4cae-84f8-4598-9607-636893e6b647\\request-detail--facts--desktop-tall--pseudo-rtl.png",
+      "findings": [
+        {
+          "caseId": "request-detail--facts--desktop-tall--pseudo-rtl",
+          "rule": "rendered-semantic-review",
+          "severity": "review",
+          "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+          "selector": "main"
+        }
+      ]
+    },
+    {
+      "id": "request-detail--heading--narrow-tall--en",
+      "type": "component-state",
+      "component": "Detalle de solicitud con estado y seguimiento",
+      "classification": "direction-aware",
+      "state": "heading",
+      "viewport": "narrow-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "review",
+      "screenshot": "C:\\repo\\caseflow-portal\\docs\\bidirectional-evidence\\a93d4cae-84f8-4598-9607-636893e6b647\\request-detail--heading--narrow-tall--en.png",
+      "findings": [
+        {
+          "caseId": "request-detail--heading--narrow-tall--en",
+          "rule": "rendered-semantic-review",
+          "severity": "review",
+          "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+          "selector": "main"
+        }
+      ]
+    },
+    {
+      "id": "request-detail--status-track--narrow-tall--en",
+      "type": "component-state",
+      "component": "Detalle de solicitud con estado y seguimiento",
+      "classification": "direction-aware",
+      "state": "status-track",
+      "viewport": "narrow-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "review",
+      "screenshot": "C:\\repo\\caseflow-portal\\docs\\bidirectional-evidence\\a93d4cae-84f8-4598-9607-636893e6b647\\request-detail--status-track--narrow-tall--en.png",
+      "findings": [
+        {
+          "caseId": "request-detail--status-track--narrow-tall--en",
+          "rule": "rendered-semantic-review",
+          "severity": "review",
+          "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+          "selector": "main"
+        }
+      ]
+    },
+    {
+      "id": "request-detail--description--narrow-tall--en",
+      "type": "component-state",
+      "component": "Detalle de solicitud con estado y seguimiento",
+      "classification": "direction-aware",
+      "state": "description",
+      "viewport": "narrow-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "review",
+      "screenshot": "C:\\repo\\caseflow-portal\\docs\\bidirectional-evidence\\a93d4cae-84f8-4598-9607-636893e6b647\\request-detail--description--narrow-tall--en.png",
+      "findings": [
+        {
+          "caseId": "request-detail--description--narrow-tall--en",
+          "rule": "rendered-semantic-review",
+          "severity": "review",
+          "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+          "selector": "main"
+        }
+      ]
+    },
+    {
+      "id": "request-detail--facts--narrow-tall--en",
+      "type": "component-state",
+      "component": "Detalle de solicitud con estado y seguimiento",
+      "classification": "direction-aware",
+      "state": "facts",
+      "viewport": "narrow-tall",
+      "locale": "en-GB",
+      "direction": "ltr",
+      "status": "review",
+      "screenshot": "C:\\repo\\caseflow-portal\\docs\\bidirectional-evidence\\a93d4cae-84f8-4598-9607-636893e6b647\\request-detail--facts--narrow-tall--en.png",
+      "findings": [
+        {
+          "caseId": "request-detail--facts--narrow-tall--en",
+          "rule": "rendered-semantic-review",
+          "severity": "review",
+          "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+          "selector": "main"
+        }
+      ]
+    },
+    {
+      "id": "request-detail--heading--narrow-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Detalle de solicitud con estado y seguimiento",
+      "classification": "direction-aware",
+      "state": "heading",
+      "viewport": "narrow-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "review",
+      "screenshot": "C:\\repo\\caseflow-portal\\docs\\bidirectional-evidence\\a93d4cae-84f8-4598-9607-636893e6b647\\request-detail--heading--narrow-tall--pseudo-rtl.png",
+      "findings": [
+        {
+          "caseId": "request-detail--heading--narrow-tall--pseudo-rtl",
+          "rule": "rendered-semantic-review",
+          "severity": "review",
+          "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+          "selector": "main"
+        }
+      ]
+    },
+    {
+      "id": "request-detail--status-track--narrow-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Detalle de solicitud con estado y seguimiento",
+      "classification": "direction-aware",
+      "state": "status-track",
+      "viewport": "narrow-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "review",
+      "screenshot": "C:\\repo\\caseflow-portal\\docs\\bidirectional-evidence\\a93d4cae-84f8-4598-9607-636893e6b647\\request-detail--status-track--narrow-tall--pseudo-rtl.png",
+      "findings": [
+        {
+          "caseId": "request-detail--status-track--narrow-tall--pseudo-rtl",
+          "rule": "rendered-semantic-review",
+          "severity": "review",
+          "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+          "selector": "main"
+        }
+      ]
+    },
+    {
+      "id": "request-detail--description--narrow-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Detalle de solicitud con estado y seguimiento",
+      "classification": "direction-aware",
+      "state": "description",
+      "viewport": "narrow-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "review",
+      "screenshot": "C:\\repo\\caseflow-portal\\docs\\bidirectional-evidence\\a93d4cae-84f8-4598-9607-636893e6b647\\request-detail--description--narrow-tall--pseudo-rtl.png",
+      "findings": [
+        {
+          "caseId": "request-detail--description--narrow-tall--pseudo-rtl",
+          "rule": "rendered-semantic-review",
+          "severity": "review",
+          "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+          "selector": "main"
+        }
+      ]
+    },
+    {
+      "id": "request-detail--facts--narrow-tall--pseudo-rtl",
+      "type": "component-state",
+      "component": "Detalle de solicitud con estado y seguimiento",
+      "classification": "direction-aware",
+      "state": "facts",
+      "viewport": "narrow-tall",
+      "locale": "ar-XB",
+      "direction": "rtl",
+      "status": "review",
+      "screenshot": "C:\\repo\\caseflow-portal\\docs\\bidirectional-evidence\\a93d4cae-84f8-4598-9607-636893e6b647\\request-detail--facts--narrow-tall--pseudo-rtl.png",
+      "findings": [
+        {
+          "caseId": "request-detail--facts--narrow-tall--pseudo-rtl",
+          "rule": "rendered-semantic-review",
+          "severity": "review",
+          "message": "Comprobar que la flecha de 'volver' se refleja en RTL y que el seguimiento de estado avanza en el sentido de lectura.",
+          "selector": "main"
+        }
+      ]
+    },
+    {
+      "id": "transition--es-en-es",
+      "type": "locale-transition",
+      "name": "es-en-es",
+      "sequence": [
+        "es-ES",
+        "en-GB",
+        "es-ES"
+      ],
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    },
+    {
+      "id": "transition--en-es-en",
+      "type": "locale-transition",
+      "name": "en-es-en",
+      "sequence": [
+        "en-GB",
+        "es-ES",
+        "en-GB"
+      ],
+      "status": "passed",
+      "screenshot": null,
+      "findings": []
+    }
+  ]
+}

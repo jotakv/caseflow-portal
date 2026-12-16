@@ -37,17 +37,15 @@
     "src/i18n/index.ts",
     "src/main.tsx"
   ],
-  "unavailableLocales": [
-    "en-GB"
-  ],
+  "unavailableLocales": [],
   "bidirectionalReadiness": {
-    "status": "pending-remediation",
+    "status": "ready",
     "localeReadiness": {
       "es-ES": {
         "status": "ready"
       },
       "en-GB": {
-        "status": "pending-remediation"
+        "status": "ready"
       }
     },
     "findings": [],
@@ -55,5 +53,5 @@
   },
   "adoptedExistingConfiguration": false,
   "lastOperation": "create",
-  "updatedAt": "2026-12-16T18:41:03.303Z"
+  "updatedAt": "2026-12-16T18:55:24.410Z"
 }

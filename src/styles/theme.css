@@ -271,7 +271,7 @@ a:hover { color: var(--color-primary-hover); text-decoration-thickness: 2px; }
   .nav-toggle { display: inline-flex; }
   .site-nav {
     position: absolute;
-    inset-inline: calc(-1 * var(--gutter));
+    inset-inline: 0;
     inset-block-start: 100%;
     background: var(--color-surface);
     border-block-end: 1px solid var(--color-border);
@@ -522,7 +522,9 @@ a:hover { color: var(--color-primary-hover); text-decoration-thickness: 2px; }
 .aside-card ol { margin: 0; padding-inline-start: var(--space-5); display: grid; gap: var(--space-3); }
 
 /* ---------- Tabla ---------- */
-.table-card { overflow: hidden; }
+/* Región desplazable: si una traducción ensancha la tabla, se desplaza dentro de la tarjeta en vez de recortarse. */
+.table-card { overflow-x: auto; }
+.table-card:focus-visible { outline: 3px solid var(--color-focus, var(--color-primary)); outline-offset: 2px; }
 .data-table { inline-size: 100%; border-collapse: collapse; font-size: 0.975rem; }
 .data-table th, .data-table td {
   padding-block: var(--space-4);
@@ -624,3 +626,23 @@ a:hover { color: var(--color-primary-hover); text-decoration-thickness: 2px; }
 .title-row__heading { margin: 0; }
 .skeleton-stack { display: grid; gap: var(--space-3); }
 .skeleton--short { inline-size: 40%; }
+
+/* Cabecera estrecha: marca, selector de idioma y menú caben en 360–480 px;
+   si una traducción más larga no cabe, las herramientas pasan a otra línea en vez de desbordar. */
+.site-header__inner { flex-wrap: wrap; row-gap: var(--space-2); }
+.site-header__tools { min-inline-size: 0; }
+@media (max-width: 480px) {
+  .site-header__inner { gap: var(--space-3); }
+  .brand { font-size: 1.25rem; gap: var(--space-2); }
+  .site-header__tools { gap: var(--space-2); }
+  .language-selector .select--compact { padding-inline: var(--space-3) var(--space-8); }
+  .nav-toggle { padding-inline: var(--space-3); }
+  .nav-toggle__label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

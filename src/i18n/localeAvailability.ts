@@ -9,7 +9,7 @@ export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number]
 export const DEFAULT_LOCALE: SupportedLocale = 'es-ES'
 
 /** Idiomas configurados pero todavía no habilitados (pendientes de verificación). */
-const unavailableLocales: readonly string[] = ['en-GB']
+const unavailableLocales: readonly string[] = []
 
 function isConfiguredLocale(locale: string): locale is SupportedLocale {
   return (SUPPORTED_LOCALES as readonly string[]).includes(locale)

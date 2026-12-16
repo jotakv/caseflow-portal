@@ -84,7 +84,7 @@ export default function Layout({ children }: { children: ReactNode }) {
               onClick={() => setOpen((v) => !v)}
             >
               <Icon name={open ? 'close' : 'menu'} />
-              {t('layout.menu')}
+              <span className="nav-toggle__label">{t('layout.menu')}</span>
             </button>
           </div>
         </div>

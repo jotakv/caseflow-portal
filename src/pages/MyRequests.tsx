@@ -34,7 +34,7 @@ export default function MyRequests() {
       <header className="page-header page-header__row">
         <div>
           <p className="eyebrow">{t('myRequests.title')}</p>
-          <h1>{t('myRequests.heading')}</h1>
+          <h1 id="mis-solicitudes-titulo">{t('myRequests.heading')}</h1>
           <p className="lead">{t('myRequests.lead')}</p>
         </div>
         <Link to="/requests/new" className="btn btn-primary">
@@ -57,7 +57,7 @@ export default function MyRequests() {
           </div>
         </div>
       ) : (
-        <div className="card table-card">
+        <div className="card table-card" role="region" aria-labelledby="mis-solicitudes-titulo" tabIndex={0}>
           <table className="data-table" aria-busy={state.status === 'loading'} aria-describedby="tabla-resumen">
             <caption id="tabla-resumen" className="visually-hidden">
               {state.status === 'ready'
