@@ -1,0 +1,4 @@
+description: Denies use of the portal to minors without parental consent. By default, it is set to false.
+id: 3f6c3ca8-fcbc-441b-a293-1abb94b4c6e7
+name: Authentication/Registration/DenyMinorsWithoutParentalConsent
+value: false

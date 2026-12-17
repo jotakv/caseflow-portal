@@ -1,0 +1,4 @@
+description: Site setting that controls the depth of the webpage hierarchy that’s cloned in a newly-added supported language. Web link sets and content snippets are cloned in the newly-added language when webpages are cloned.
+id: 1d01fb96-0a09-4d57-827f-82b65b06aea5
+name: MultiLanguage/MaximumDepthToClone
+value: 3

@@ -1,0 +1,4 @@
+description: 'The default number of unauthenticated login attempts from an IP address before the IP address is blocked for Authentication/LoginThrottling/IpAddressTimeoutTimeSpan if the attempts occur within Authentication/LoginThrottling/MaxAttemptsTimeLimitTimeSpan amount of time. Default: 1000'
+id: b01728c5-778e-45f3-a1c9-b788d5b42da4
+name: Authentication/LoginThrottling/MaxInvaildAttemptsFromIPAddress
+value: 1000

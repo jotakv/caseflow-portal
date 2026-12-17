@@ -1,0 +1,12 @@
+enablerating: false
+enabletracking: false
+excludefromsearch: false
+hiddenfromsitemap: true
+id: 95217e80-cc37-4739-ae34-13514acd07b0
+isroot: true
+name: Search
+pagetemplateid: 7fc15278-26ea-4001-853e-dfb2bc80d0ff
+parentpageid: c47a9092-df05-4b06-aa72-4afe2e82499e
+partialurl: search
+publishingstateid: 9ea90d66-651e-44d6-a0b9-73e6bb226395
+sharedpageconfiguration: false
